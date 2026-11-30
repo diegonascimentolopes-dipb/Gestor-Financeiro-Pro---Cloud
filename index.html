@@ -2213,12 +2213,12 @@ body { background:var(--canvas)!important; color:var(--ink); }
 
             const veiculoId = createId("veiculo");
             const grupoId = createId("grupo_veiculo");
-            const categoria = dbLocal.config.categorias.find(c => normalizeText(c) === "veículos" || normalizeText(c) === "veiculos") || dbLocal.config.categorias[0] || "VEÍCULOS";
+            const categoriaVeiculo = (dbLocal.config?.categorias || []).find(c => normalizeText(c) === "veículos" || normalizeText(c) === "veiculos") || (dbLocal.config?.categorias || [])[0] || "VEÍCULOS";
             const vehicle = {
                 id: veiculoId, nome, placa,
                 instituicao: document.getElementById("vehicle-lender").value.trim().toUpperCase(),
                 valorFinanciado, quantidade, valorParcela, primeiroVencimento,
-                responsavel, entidadeId, grupoId, categoria,
+                responsavel, entidadeId, grupoId, categoria: categoriaVeiculo,
                 observacoes: document.getElementById("vehicle-notes").value.trim(),
                 criadoEm: new Date().toISOString()
             };
@@ -2261,8 +2261,8 @@ body { background:var(--canvas)!important; color:var(--ink); }
             }
             const quantity = Math.max(1, Math.min(240, Number(vehicle.quantidade || 1)));
             const groupId = vehicle.grupoId || createId("grupo_veiculo");
-            const category = vehicle.categoria || dbLocal.config.categorias.find(c => normalizeText(c) === "veículos" || normalizeText(c) === "veiculos") || dbLocal.config.categorias[0] || "VEÍCULOS";
-            if (!vehicle.grupoId) await DataService.update("veiculos", vehicle.id, { grupoId, categoria: category });
+            const categoriaLancamento = vehicle.categoria || (dbLocal.config?.categorias || []).find(c => normalizeText(c) === "veículos" || normalizeText(c) === "veiculos") || (dbLocal.config?.categorias || [])[0] || "VEÍCULOS";
+            if (!vehicle.grupoId) await DataService.update("veiculos", vehicle.id, { grupoId, categoria: categoriaLancamento });
             let created = 0;
             for (let index = 1; index <= quantity; index++) {
                 if (used.has(index)) continue;
@@ -2272,7 +2272,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                     groupId, veiculoId: vehicle.id,
                     parcelaNumero: index, totalParcelas: quantity,
                     desc: description, vencimento: due,
-                    valor: Number(vehicle.valorParcela || 0), categoria: category,
+                    valor: Number(vehicle.valorParcela || 0), categoria: categoriaLancamento,
                     pagante: vehicle.responsavel || "",
                     status: dbLocal.config.statusPendente,
                     entidadeId: vehicle.entidadeId || "",
@@ -2299,8 +2299,8 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 renderAll();
                 showToast(created ? `${created} parcela(s) que faltavam foram geradas.` : "Todas as parcelas já estão cadastradas. Nenhuma duplicidade foi criada.");
             } catch (error) {
-                console.error("Erro ao reparar parcelas:", error);
-                showToast(`Não foi possível gerar as parcelas: ${error.message || "erro de gravação"}. Verifique as permissões do banco.`, "error");
+                console.error("Erro ao reparar parcelas (mensagem e pilha):", error, error?.stack);
+                showToast(`Não foi possível gerar as parcelas: ${error?.message || String(error) || "erro de gravação"}. Consulte o console (F12) para identificar a etapa exata.`, "error");
             } finally { showLoading(false); }
         };
 
