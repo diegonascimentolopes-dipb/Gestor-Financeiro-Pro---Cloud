@@ -1043,7 +1043,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                             <div class="col-md-5"><label class="form-label" for="edit-finance-payer">Responsável</label><select id="edit-finance-payer" class="form-select" required></select></div>
                             <div class="col-md-7"><label class="form-label" for="edit-finance-notes">Observação</label><input id="edit-finance-notes" class="form-control"></div>
                             <div class="col-12"><label class="form-label">Divisão</label><div id="edit-finance-split"></div></div>
-                            <div class="col-12" id="edit-group-box" style="display:none"><div class="form-check p-3 border rounded-3 bg-light"><input class="form-check-input ms-0 me-2" type="checkbox" id="edit-finance-group"><label class="form-check-label small fw-bold" for="edit-finance-group">Aplicar alterações em todas as parcelas / ocorrências desta série</label></div></div>
+                            <div class="col-12" id="edit-group-box" style="display:none"><div class="form-check p-3 border rounded-3 bg-light"><input class="form-check-input ms-0 me-2" type="checkbox" id="edit-finance-group"><label class="form-check-label small fw-bold" for="edit-finance-group">Aplicar esta alteração da parcela atual em diante (ex.: 25ª e próximas)</label></div></div>
                         </div>
                     </div>
                     <div class="modal-footer"><button type="button" class="btn btn-soft" data-bs-dismiss="modal">CANCELAR</button><button type="submit" class="btn btn-primary px-4">SALVAR ALTERAÇÕES</button></div>
@@ -2082,11 +2082,49 @@ body { background:var(--canvas)!important; color:var(--ink); }
             showLoading(true, "Atualizando lançamento...");
             try {
                 if (original.groupId && document.getElementById("edit-finance-group").checked) {
+                    // A edição em série começa na parcela selecionada e nunca altera parcelas anteriores.
+                    const series = Object.entries(dbLocal.lancamentos)
+                        .filter(([key, item]) => item.groupId === original.groupId)
+                        .map(([key, item]) => {
+                            const match = financeDescription(item).match(/\((\d+)\s*\/\s*(\d+)\)\s*$/u);
+                            return { key, item, sequence: match ? Number(match[1]) : null };
+                        })
+                        .sort((a, b) => {
+                            if (a.sequence !== null && b.sequence !== null) return a.sequence - b.sequence;
+                            return String(a.item.vencimento || "").localeCompare(String(b.item.vencimento || ""));
+                        });
+
+                    const selected = series.find(entry => entry.key === id);
+                    const selectedPosition = selected ? series.indexOf(selected) : -1;
+                    if (selectedPosition < 0) throw new Error("Não foi possível localizar a parcela selecionada dentro da série.");
+
+                    const oldDate = original.vencimento || "";
+                    const newDate = document.getElementById("edit-finance-date").value;
+                    const oldMonth = oldDate ? (Number(oldDate.slice(0, 4)) * 12 + Number(oldDate.slice(5, 7))) : null;
+                    const newMonth = newDate ? (Number(newDate.slice(0, 4)) * 12 + Number(newDate.slice(5, 7))) : null;
+                    const monthShift = oldMonth !== null && newMonth !== null ? newMonth - oldMonth : 0;
+
                     const updatesMap = {};
-                    Object.entries(dbLocal.lancamentos).forEach(([key, item]) => {
-                        if (item.groupId !== original.groupId) return;
+                    series.slice(selectedPosition).forEach(({ key, item }) => {
                         const suffix = financeDescription(item).match(/\s\(\d+\/\d+\)$/u)?.[0] || "";
-                        updatesMap[`${APP_CONFIG.firebaseRoot}/lancamentos/${key}`] = { ...item, ...common, id: key, desc: `${baseDescription}${suffix}` };
+                        let dueDate = item.vencimento || "";
+                        if (key === id) {
+                            dueDate = newDate;
+                        } else if (monthShift && dueDate) {
+                            const [year, month, day] = dueDate.split("-").map(Number);
+                            const shiftedMonthIndex = year * 12 + (month - 1) + monthShift;
+                            const shiftedYear = Math.floor(shiftedMonthIndex / 12);
+                            const shiftedMonth = shiftedMonthIndex % 12 + 1;
+                            const lastDay = new Date(shiftedYear, shiftedMonth, 0).getDate();
+                            dueDate = `${shiftedYear}-${String(shiftedMonth).padStart(2, "0")}-${String(Math.min(day, lastDay)).padStart(2, "0")}`;
+                        }
+                        updatesMap[`${APP_CONFIG.firebaseRoot}/lancamentos/${key}`] = {
+                            ...item,
+                            ...common,
+                            id: key,
+                            desc: `${baseDescription}${suffix}`,
+                            vencimento: dueDate
+                        };
                     });
                     await DataService.batchUpdate(updatesMap);
                 } else {
