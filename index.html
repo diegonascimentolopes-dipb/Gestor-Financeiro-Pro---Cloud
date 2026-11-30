@@ -388,8 +388,92 @@
             .data-title { max-width: 140px; }
         }
     
-        [data-page="tarefas"], [data-page="notas"], #page-tarefas, #page-notas,
-        #btn-focus-task, #btn-focus-note { display:none !important; }
+/* ===== NOVA IDENTIDADE VISUAL: GESTOR FINANCEIRO ===== */
+:root {
+ --ink:#142033; --ink-2:#334155; --muted:#718096; --line:#e6ebf2;
+ --surface:#fff; --canvas:#f5f7fb; --soft:#f8fafc; --blue:#315efb;
+ --green:#0d9367; --amber:#c1841a; --red:#d14343; --radius:18px;
+ --shadow:0 8px 26px rgba(20,32,51,.055);
+}
+body{background:var(--canvas)!important;color:var(--ink)}
+.app-header{background:#111c2e!important;border:0!important;box-shadow:none!important}
+.header-inner{min-height:76px!important}
+.header-title{font-size:1.22rem!important;letter-spacing:-.035em!important;font-weight:850!important}
+.header-subtitle{font-size:.72rem!important;letter-spacing:.11em!important;text-transform:uppercase!important;color:#a9b8ce!important}
+.brand-symbol{background:linear-gradient(135deg,#315efb,#527bff)!important;border-radius:13px!important}
+.main-nav-wrap{background:#fff!important;border-bottom:1px solid var(--line)!important;box-shadow:0 3px 15px #14203308!important}
+.main-nav{gap:8px!important;padding-top:10px!important;padding-bottom:10px!important}
+.main-nav-btn{border:0!important;border-radius:11px!important;padding:11px 16px!important;color:#63718a!important;font-weight:750!important;letter-spacing:.01em!important}
+.main-nav-btn.active{background:#edf2ff!important;color:#2853e8!important}
+main.container{max-width:1440px!important;padding-top:28px!important;padding-bottom:50px!important}
+.app-page{animation:financeFade .18s ease-out}
+@keyframes financeFade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-heading{align-items:center!important;margin-bottom:23px!important}
+.page-heading h1{font-size:clamp(1.65rem,3vw,2.15rem)!important;letter-spacing:-.055em!important;font-weight:850!important;color:#152238!important}
+.page-heading p{color:#75839a!important;font-size:.93rem!important}
+.page-kicker{color:#315efb!important;font-weight:800!important;letter-spacing:.12em!important}
+.stat-grid{gap:14px!important}
+.stat-card,.panel{border:1px solid var(--line)!important;border-radius:var(--radius)!important;background:#fff!important;box-shadow:var(--shadow)!important}
+.stat-card{padding:20px!important;min-height:138px!important}
+.stat-label{font-size:.72rem!important;letter-spacing:.075em!important;color:#7a879b!important}
+.stat-value{font-size:clamp(1.35rem,2.3vw,1.8rem)!important;letter-spacing:-.045em!important;font-weight:850!important;color:#17243a!important}
+.stat-foot{color:#8a96a8!important;font-size:.76rem!important}
+.panel{overflow:hidden!important}
+.panel-header{padding:18px 20px!important;border-bottom:1px solid #edf0f5!important}
+.panel-body{padding:20px!important}
+.panel-title{font-size:.86rem!important;letter-spacing:.055em!important;font-weight:850!important;color:#27364d!important}
+.panel-subtitle{font-size:.78rem!important;color:#8a96a8!important}
+.btn{border-radius:11px!important;font-weight:750!important}
+.btn-primary{background:#315efb!important;border-color:#315efb!important;box-shadow:0 5px 12px #315efb24!important}
+.btn-soft{background:#f0f4ff!important;color:#3155d9!important;border:1px solid #e0e8ff!important}
+.form-control,.form-select{border:1px solid #dfe5ee!important;border-radius:11px!important;min-height:43px!important;box-shadow:none!important}
+.form-control:focus,.form-select:focus{border-color:#91a7ff!important;box-shadow:0 0 0 3px #315efb14!important}
+.form-label{font-size:.76rem!important;font-weight:750!important;color:#526078!important}
+.toolbar{gap:10px!important}
+.data-table th{background:#f8faff!important;color:#7b879b!important;font-size:.68rem!important;letter-spacing:.08em!important}
+.data-table td,.data-table th{padding:13px 14px!important;border-bottom:1px solid #edf0f5!important}
+.quick-action{border:1px solid var(--line)!important;border-radius:13px!important;background:#fff!important;padding:13px!important}
+.quick-action:hover{border-color:#b8c8ff!important;background:#f8faff!important}
+#page-tarefas,#page-notas,
+.main-nav-btn[data-page-target="tarefas"],
+.main-nav-btn[data-page-target="notas"],
+#stat-open-tasks, #stat-open-tasks-foot,
+.stat-card:has(#stat-open-tasks),
+#dashboard-task-list,
+#dashboard-task-list + * {display:none!important}
+#page-dashboard .dashboard-grid > .d-grid.gap-3 > .panel:first-child{display:none!important}
+#page-dashboard .dashboard-grid{grid-template-columns:1fr!important}
+#page-dashboard .quick-actions{display:flex;flex-wrap:wrap;gap:10px}
+#page-dashboard .quick-action{flex:1 1 190px}
+#page-financeiro .page-heading h1{font-size:clamp(1.65rem,3vw,2.15rem)!important}
+#page-financeiro .page-heading .page-kicker{display:none}
+#page-financeiro .section-toggle{background:#f0f3f9!important;border-radius:11px!important;padding:4px!important}
+#page-financeiro .section-toggle button{border-radius:8px!important}
+#page-financeiro .table-responsive{border-radius:0 0 var(--radius) var(--radius)}
+#login-screen{background:linear-gradient(135deg,#101a2b,#172b4b)!important}
+.login-shell{border:0!important;border-radius:24px!important;box-shadow:0 28px 80px #0005!important}
+.login-intro{background:linear-gradient(145deg,#14233a,#1c3761)!important}
+.login-card{background:#fff!important}
+@media(max-width:767px){
+ .header-inner{padding:12px 15px!important;min-height:68px!important}
+ .header-date,.connection-badge{display:none!important}
+ .main-nav{overflow-x:auto!important;white-space:nowrap!important}
+ .main-nav-btn{padding:10px 12px!important;font-size:.72rem!important}
+ main.container{padding:17px 12px 35px!important}
+ .page-heading{align-items:flex-start!important;gap:12px!important}
+ .page-heading h1{font-size:1.55rem!important}
+ .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .stat-card{padding:14px!important;min-height:120px!important}
+ .stat-value{font-size:1.25rem!important}
+ .panel-header,.panel-body{padding:14px!important}
+ .page-heading .btn{font-size:.72rem!important;padding:9px 11px!important}
+ .table-responsive{overflow-x:auto!important}
+ .login-shell{grid-template-columns:1fr!important;min-height:0!important;max-width:440px!important}
+ .login-intro{padding:25px!important;min-height:210px!important}
+ .login-copy h1{font-size:2rem!important}
+ .login-card{padding:27px!important}
+}
+
 </style>
 </head>
 <body>
@@ -476,9 +560,7 @@
         <nav class="main-nav-wrap" aria-label="Módulos principais">
             <div class="container main-nav">
                 <button class="main-nav-btn active" data-page-target="dashboard"><i class="bi bi-grid"></i> VISÃO GERAL</button>
-                <button class="main-nav-btn" data-page-target="financeiro"><i class="bi bi-wallet2"></i> FINANCEIRO <span id="nav-overdue-count" class="nav-count" style="display:none">0</span></button>
-                <button class="main-nav-btn" data-page-target="tarefas"><i class="bi bi-check2-square"></i> TAREFAS <span id="nav-task-count" class="nav-count" style="display:none">0</span></button>
-                <button class="main-nav-btn" data-page-target="notas"><i class="bi bi-journal-text"></i> NOTAS</button>
+                <button class="main-nav-btn" data-page-target="financeiro"><i class="bi bi-wallet2"></i> LANÇAMENTOS <span id="nav-overdue-count" class="nav-count" style="display:none">0</span></button>
                 <button class="main-nav-btn" data-page-target="ajustes"><i class="bi bi-sliders"></i> AJUSTES</button>
             </div>
         </nav>
@@ -489,11 +571,10 @@
                 <div class="page-heading">
                     <div>
                         <div class="page-kicker" id="greeting-kicker">BOM DIA</div>
-                        <h1>Seu dia em uma visão.</h1>
-                        <p id="dashboard-summary">Acompanhe contas, pendências e tarefas prioritárias.</p>
+                        <h1>Resumo financeiro</h1>
+                        <p id="dashboard-summary">Acompanhe suas receitas, despesas e contas a vencer.</p>
                     </div>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-soft" data-go-page="tarefas"><i class="bi bi-plus-lg me-1"></i> TAREFA</button>
                         <button class="btn btn-primary" data-go-page="financeiro" data-open-finance-form="1"><i class="bi bi-plus-lg me-1"></i> LANÇAMENTO</button>
                     </div>
                 </div>
@@ -515,7 +596,7 @@
                         <div class="stat-foot" id="stat-overdue-foot">Tudo em dia</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-card-top"><span class="stat-label">Tarefas abertas</span><span class="stat-icon green"><i class="bi bi-check2-square"></i></span></div>
+                        <div class="stat-card-top"><span class="stat-label">Contas em aberto</span><span class="stat-icon green"><i class="bi bi-check2-square"></i></span></div>
                         <h2 class="stat-value" id="stat-open-tasks">0</h2>
                         <div class="stat-foot" id="stat-open-tasks-foot">Nenhuma tarefa atrasada</div>
                     </div>
@@ -524,7 +605,7 @@
                 <div class="dashboard-grid">
                     <div class="panel">
                         <div class="panel-header">
-                            <div><h2 class="panel-title">PRÓXIMAS CONTAS</h2><p class="panel-subtitle">Pendências dos próximos 7 dias</p></div>
+                            <div><h2 class="panel-title">PRÓXIMAS CONTAS</h2><p class="panel-subtitle">Despesas dos próximos 7 dias</p></div>
                             <button class="btn btn-soft btn-sm" data-go-page="financeiro">VER TODAS</button>
                         </div>
                         <div class="table-responsive">
@@ -537,17 +618,16 @@
                     <div class="d-grid gap-3">
                         <div class="panel">
                             <div class="panel-header">
-                                <div><h2 class="panel-title">TAREFAS PRIORITÁRIAS</h2><p class="panel-subtitle">O que merece atenção agora</p></div>
+                                <div><h2 class="panel-title">CONTAS A VENCER</h2><p class="panel-subtitle">O que merece atenção agora</p></div>
                                 <button class="btn btn-soft btn-sm" data-go-page="tarefas">ABRIR</button>
                             </div>
                             <div id="dashboard-task-list"></div>
                         </div>
                         <div class="panel">
-                            <div class="panel-header"><div><h2 class="panel-title">ATALHOS RÁPIDOS</h2><p class="panel-subtitle">Acesse as ações mais usadas</p></div></div>
+                            <div class="panel-header"><div><h2 class="panel-title">AÇÕES RÁPIDAS</h2><p class="panel-subtitle">Acesse as ações mais usadas</p></div></div>
                             <div class="panel-body quick-actions">
                                 <button class="quick-action" data-go-page="financeiro" data-open-finance-form="1"><i class="bi bi-receipt"></i><span><strong>NOVA CONTA</strong><small>Cadastrar despesa</small></span></button>
-                                <button class="quick-action" data-go-page="tarefas"><i class="bi bi-check-lg"></i><span><strong>NOVA TAREFA</strong><small>Organizar afazer</small></span></button>
-                                <button class="quick-action" data-go-page="notas" data-focus-note="1"><i class="bi bi-pencil"></i><span><strong>NOVA NOTA</strong><small>Registrar ideia</small></span></button>
+
                             </div>
                         </div>
                     </div>
@@ -559,8 +639,8 @@
                 <div class="page-heading">
                     <div>
                         <div class="page-kicker">MÓDULO FINANCEIRO</div>
-                        <h1>Contas pessoais</h1>
-                        <p>Controle receitas, despesas, contas compartilhadas e valores a receber.</p>
+                        <h1>Minhas finanças</h1>
+                        <p>Acompanhe suas receitas, despesas, contas e valores a receber em um só lugar.</p>
                     </div>
                     <div class="d-flex gap-2 flex-wrap">
                         <div class="section-toggle" aria-label="Visão financeira">
@@ -571,22 +651,6 @@
                     </div>
                 </div>
 
-
-                <div class="panel mb-3" id="debtors-panel">
-                    <div class="panel-header">
-                        <div><h2 class="panel-title">QUEM ME DEVE</h2><p class="panel-subtitle">Cadastre valores a receber e acompanhe pagamentos e saldo pendente.</p></div>
-                    </div>
-                    <div class="panel-body">
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-4"><input class="form-control" id="debtor-name" placeholder="Nome de quem deve"></div>
-                            <div class="col-md-3"><input class="form-control" id="debtor-desc" placeholder="Motivo / descrição"></div>
-                            <div class="col-md-2"><input class="form-control" id="debtor-total" type="number" min="0" step="0.01" placeholder="Valor total"></div>
-                            <div class="col-md-2"><input class="form-control" id="debtor-due" type="date" aria-label="Vencimento"></div>
-                            <div class="col-md-1"><button class="btn btn-primary w-100" id="btn-save-debtor" type="button" title="Salvar"><i class="bi bi-check-lg"></i></button></div>
-                        </div>
-                        <div id="debtors-list" class="table-responsive"></div>
-                    </div>
-                </div>
                 <div class="panel mb-3" id="finance-form-panel" style="display:none">
                     <div class="panel-header">
                         <div><h2 class="panel-title">NOVO LANÇAMENTO</h2><p class="panel-subtitle">Cadastre uma conta ou entrada financeira</p></div>
@@ -682,7 +746,7 @@
             <section class="app-page" id="page-tarefas">
                 <div class="page-heading">
                     <div><div class="page-kicker">MÓDULO DE TAREFAS</div><h1>Organize o que precisa ser feito.</h1><p>Listas inspiradas no Microsoft To Do, com prazo, prioridade e conclusão rápida.</p></div>
-                    <button class="btn btn-primary" id="btn-focus-task"><i class="bi bi-plus-lg me-1"></i> NOVA TAREFA</button>
+                    <button class="btn btn-primary" id="btn-focus-task"><i class="bi bi-plus-lg me-1"></i> NOVA DESPESA</button>
                 </div>
                 <div class="tasks-layout">
                     <aside class="panel task-sidebar">
@@ -759,7 +823,7 @@
                         <div class="row g-2 align-items-end">
                             <div class="col-md-6">
                                 <label class="form-label" for="add-entity-name">Nome da entidade</label>
-                                <input id="add-entity-name" class="form-control" placeholder="Ex.: JOÃO SILVA ou MINHA EMPRESA">
+                                <input id="add-entity-name" class="form-control" placeholder="Ex.: JOÃO SILVA ou MINHA PESSOAL">
                             </div>
                             <div class="col-md-3">
                                 <label class="form-label" for="add-entity-type">Tipo</label>
@@ -966,7 +1030,8 @@
 
         const DEFAULT_ENTITIES = [
             { id: "pf", nome: "PESSOAL", tipo: "PF", cor: "#2563eb" },
-            { id: "ent_casa", nome: "CASA", tipo: "PF", cor: "#d97706" }
+            { id: "delivery", nome: "ESPETINHOS DELIVERY", tipo: "PJ", cor: "#ea580c" },
+            { id: "dnl", nome: "DNL MEDIA", tipo: "PJ", cor: "#0891b2" }
         ];
 
         const DEFAULT_LISTS = {
@@ -979,11 +1044,6 @@
             lancamentos: {},
             tarefas: {},
             notas: {},
-            devedores: {},
-            recebimentos: {},
-            financiamentos: {},
-            veiculos: {},
-            alocacoes: {},
             listas: DEFAULT_LISTS,
             config: {
                 nomes: ["KEVIN"],
@@ -1169,11 +1229,6 @@
                 lancamentos: recordsWithIds(raw.lancamentos),
                 tarefas: recordsWithIds(raw.tarefas),
                 notas: recordsWithIds(raw.notas),
-                devedores: recordsWithIds(raw.devedores),
-                recebimentos: recordsWithIds(raw.recebimentos),
-                financiamentos: recordsWithIds(raw.financiamentos),
-                veiculos: recordsWithIds(raw.veiculos),
-                alocacoes: recordsWithIds(raw.alocacoes),
                 listas: listsAreManaged && hasStoredLists ? normalizedLists : { ...structuredCloneSafe(DEFAULT_LISTS), ...normalizedLists },
                 listasVirtuais: !listsAreManaged,
                 config: {
@@ -1191,7 +1246,7 @@
         function normalizeEntities(value) {
             const palette = ["#2563eb", "#0891b2", "#16a34a", "#d97706", "#ea580c", "#7c3aed", "#db2777", "#475569"];
             const usedIds = new Set();
-            return arrayFrom(value).filter(entity => String(entity?.tipo || "PF").toUpperCase() !== "PJ").map((entity, index) => {
+            return arrayFrom(value).map((entity, index) => {
                 const source = entity && typeof entity === "object" ? entity : { nome: String(entity || "") };
                 const nome = String(source.nome || source.name || "").trim().toUpperCase();
                 if (!nome) return null;
@@ -1496,7 +1551,8 @@
             renderDashboard();
             renderFinance();
             renderFinanceReport();
-            renderDebtors();
+            renderTasks();
+            renderNotes();
             renderSettings();
             updateNavigationCounts();
         }
@@ -2406,57 +2462,17 @@
             finally { deleteContext = null; showLoading(false); }
         }
 
-
-        function renderDebtors() {
-            const host = document.getElementById("debtors-list");
-            if (!host) return;
-            const items = recordsWithIds(dbLocal.devedores);
-            if (!items.length) {
-                host.innerHTML = '<div class="text-center text-muted py-4">Nenhuma dívida cadastrada.</div>';
-                return;
-            }
-            host.innerHTML = `<table class="table align-middle"><thead><tr><th>Devedor</th><th>Descrição</th><th>Valor</th><th>Recebido</th><th>Em aberto</th><th>Vencimento</th><th></th></tr></thead><tbody>${items.map(d => {
-                const total = Number(d.valor || 0), recebido = Number(d.recebido || 0), saldo = Math.max(0,total-recebido);
-                return `<tr><td class="fw-bold">${escapeHTML(d.nome || "")}</td><td>${escapeHTML(d.descricao || "")}</td><td>${formatCurrency(total)}</td><td>${formatCurrency(recebido)}</td><td class="fw-bold text-danger">${formatCurrency(saldo)}</td><td>${escapeHTML(d.vencimento || "—")}</td><td><button class="btn btn-sm btn-outline-primary" data-debtor-receive="${escapeHTML(d.id)}">Registrar pagamento</button></td></tr>`;
-            }).join("")}</tbody></table>`;
-            host.querySelectorAll("[data-debtor-receive]").forEach(button => button.addEventListener("click", async () => {
-                const item = items.find(x => x.id === button.dataset.debtorReceive);
-                if (!item) return;
-                const saldo = Math.max(0, Number(item.valor||0)-Number(item.recebido||0));
-                const raw = prompt(`Quanto ${item.nome} pagou? Saldo: ${formatCurrency(saldo)}`);
-                if (raw === null) return;
-                const valor = Number(String(raw).replace(",", "."));
-                if (!Number.isFinite(valor) || valor <= 0 || valor > saldo) { showToast("Informe um valor válido até o saldo em aberto.", "error"); return; }
-                await DataService.update("devedores", item.id, { recebido: Number(item.recebido||0)+valor, atualizadoEm: new Date().toISOString() });
-                await DataService.create("recebimentos", { devedorId:item.id, nome:item.nome, valor, data:todayString(), descricao:item.descricao||"" });
-                renderAll(); showToast("Pagamento registrado.");
-            }));
-        }
-
-        document.getElementById("btn-save-debtor")?.addEventListener("click", async () => {
-            const nome = document.getElementById("debtor-name")?.value.trim();
-            const descricao = document.getElementById("debtor-desc")?.value.trim();
-            const valor = Number(document.getElementById("debtor-total")?.value);
-            const vencimento = document.getElementById("debtor-due")?.value || "";
-            if (!nome || !Number.isFinite(valor) || valor <= 0) { showToast("Informe o nome e um valor válido.", "error"); return; }
-            try {
-                await DataService.create("devedores", { nome, descricao, valor, recebido:0, vencimento, criadoEm:new Date().toISOString() });
-                ["debtor-name","debtor-desc","debtor-total","debtor-due"].forEach(id => { const el=document.getElementById(id); if(el) el.value=""; });
-                renderAll(); showToast("Dívida cadastrada.");
-            } catch (error) { console.error(error); showToast("Não foi possível cadastrar a dívida.", "error"); }
-        });
-
         /* BACKUP */
         document.getElementById("btn-backup-header").addEventListener("click", exportBackup);
         document.getElementById("btn-export-backup").addEventListener("click", exportBackup);
         document.getElementById("input-import").addEventListener("change", importBackup);
 
         function exportBackup() {
-            const payload = { ...dbLocal, meta: { app: "Gestor Financeiro", versao: 1, exportadoEm: new Date().toISOString(), provider: runtimeProvider } };
+            const payload = { ...dbLocal, meta: { app: "Hub de Gestão Centralizada", versao: 1, exportadoEm: new Date().toISOString(), provider: runtimeProvider } };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
-            link.download = `GESTOR_FINANCEIRO_BACKUP_${todayString()}.json`;
+            link.download = `HUB_GESTAO_BACKUP_${todayString()}.json`;
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -2470,31 +2486,14 @@
             const reader = new FileReader();
             reader.onload = async loadEvent => {
                 try {
-                    const imported = JSON.parse(loadEvent.target.result);
-                    if (!imported || typeof imported !== "object" || !imported.lancamentos) {
-                        throw new Error("O arquivo não contém a estrutura de backup esperada.");
-                    }
-                    const incoming = recordsWithIds(imported.lancamentos);
-                    const existing = recordsWithIds(dbLocal.lancamentos);
-                    const additions = Object.entries(incoming).filter(([key]) => !existing[key]);
-                    if (!confirm(`Backup reconhecido com ${Object.keys(incoming).length} lançamentos.\\nSerão adicionados ${additions.length} registros novos. Os registros já existentes serão mantidos sem duplicação. Nenhum dado atual será apagado. Continuar?`)) return;
-                    showLoading(true, "Importando backup sem apagar dados...");
-                    if (runtimeProvider === "firebase") {
-                        const updatesMap = {};
-                        additions.forEach(([key, value]) => updatesMap[`${APP_CONFIG.firebaseRoot}/lancamentos/${key}`] = value);
-                        if (Object.keys(updatesMap).length) await DataService.batchUpdate(updatesMap);
-                    } else {
-                        additions.forEach(([key, value]) => { dbLocal.lancamentos[key] = value; });
-                        if (runtimeProvider === "local") {
-                            localRawData = { ...(localRawData || {}), lancamentos: dbLocal.lancamentos };
-                            localStorage.setItem(APP_CONFIG.localStorageKey, JSON.stringify(localRawData));
-                        }
-                        renderAll();
-                    }
-                    showToast(`Importação concluída: ${additions.length} lançamentos adicionados.`);
+                    const data = JSON.parse(loadEvent.target.result);
+                    if (!confirm("Importar este backup substituirá todos os dados atuais deste banco. Continuar?")) return;
+                    showLoading(true, "Restaurando backup...");
+                    await DataService.replaceAll(normalizeData(data));
+                    showToast("Backup restaurado com sucesso.");
                 } catch (error) {
                     console.error(error);
-                    showToast(error.message || "Arquivo de backup inválido.", "error");
+                    showToast("Arquivo de backup inválido.", "error");
                 } finally {
                     showLoading(false);
                     event.target.value = "";
@@ -2503,6 +2502,7 @@
             reader.readAsText(file);
         }
 
+        /* HELPERS DE MARCAÇÃO */
         function updateNavigationCounts() {
             const overdue = Object.values(dbLocal.lancamentos).filter(item => financeNature(item) === "despesa" && getFinanceStatus(item).semantic === "VENCIDO").length;
             const openTasks = Object.values(dbLocal.tarefas).filter(task => !task.concluida).length;
