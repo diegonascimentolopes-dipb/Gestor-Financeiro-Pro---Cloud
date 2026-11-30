@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#0f172a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Hub de Gestão Centralizada</title>
+    <title>Gestor Financeiro</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -387,7 +387,10 @@
             .data-table td { padding: 11px 9px; }
             .data-title { max-width: 140px; }
         }
-    </style>
+    
+        [data-page="tarefas"], [data-page="notas"], #page-tarefas, #page-notas,
+        #btn-focus-task, #btn-focus-note { display:none !important; }
+</style>
 </head>
 <body>
     <section id="login-screen" aria-label="Acesso ao sistema">
@@ -395,7 +398,7 @@
             <div class="login-intro">
                 <div class="brand-mark">
                     <span class="brand-symbol"><i class="bi bi-grid-1x2-fill"></i></span>
-                    HUB DE GESTÃO
+                    GESTOR FINANCEIRO
                 </div>
                 <div class="login-copy">
                     <h1>Tudo o que importa, em um só painel.</h1>
@@ -410,7 +413,7 @@
             <div class="login-card">
                 <div class="d-flex align-items-center gap-2 mb-4 d-md-none">
                     <span class="brand-symbol"><i class="bi bi-grid-1x2-fill"></i></span>
-                    <strong class="fw-900">HUB DE GESTÃO</strong>
+                    <strong class="fw-900">GESTOR FINANCEIRO</strong>
                 </div>
                 <h2>Bem-vindo de volta</h2>
                 <p class="lead-copy">Use o mesmo acesso do seu gestor financeiro atual.</p>
@@ -451,8 +454,8 @@
                 <div class="header-brand min-w-0">
                     <span class="brand-symbol"><i class="bi bi-grid-1x2-fill"></i></span>
                     <div class="min-w-0">
-                        <h1 class="header-title">HUB DE GESTÃO</h1>
-                        <p class="header-subtitle">Central de controle pessoal e empresarial</p>
+                        <h1 class="header-title">GESTOR FINANCEIRO</h1>
+                        <p class="header-subtitle">Controle financeiro pessoal e familiar</p>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -556,8 +559,8 @@
                 <div class="page-heading">
                     <div>
                         <div class="page-kicker">MÓDULO FINANCEIRO</div>
-                        <h1>Contas PF e PJ.</h1>
-                        <p>Separe despesas pessoais, Delivery e DNL Media, com filtros por dia, empresa e situação.</p>
+                        <h1>Contas pessoais</h1>
+                        <p>Controle receitas, despesas, contas compartilhadas e valores a receber.</p>
                     </div>
                     <div class="d-flex gap-2 flex-wrap">
                         <div class="section-toggle" aria-label="Visão financeira">
@@ -568,6 +571,22 @@
                     </div>
                 </div>
 
+
+                <div class="panel mb-3" id="debtors-panel">
+                    <div class="panel-header">
+                        <div><h2 class="panel-title">QUEM ME DEVE</h2><p class="panel-subtitle">Cadastre valores a receber e acompanhe pagamentos e saldo pendente.</p></div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row g-2 mb-3">
+                            <div class="col-md-4"><input class="form-control" id="debtor-name" placeholder="Nome de quem deve"></div>
+                            <div class="col-md-3"><input class="form-control" id="debtor-desc" placeholder="Motivo / descrição"></div>
+                            <div class="col-md-2"><input class="form-control" id="debtor-total" type="number" min="0" step="0.01" placeholder="Valor total"></div>
+                            <div class="col-md-2"><input class="form-control" id="debtor-due" type="date" aria-label="Vencimento"></div>
+                            <div class="col-md-1"><button class="btn btn-primary w-100" id="btn-save-debtor" type="button" title="Salvar"><i class="bi bi-check-lg"></i></button></div>
+                        </div>
+                        <div id="debtors-list" class="table-responsive"></div>
+                    </div>
+                </div>
                 <div class="panel mb-3" id="finance-form-panel" style="display:none">
                     <div class="panel-header">
                         <div><h2 class="panel-title">NOVO LANÇAMENTO</h2><p class="panel-subtitle">Cadastre uma conta ou entrada financeira</p></div>
@@ -947,8 +966,7 @@
 
         const DEFAULT_ENTITIES = [
             { id: "pf", nome: "PESSOAL", tipo: "PF", cor: "#2563eb" },
-            { id: "delivery", nome: "ESPETINHOS DELIVERY", tipo: "PJ", cor: "#ea580c" },
-            { id: "dnl", nome: "DNL MEDIA", tipo: "PJ", cor: "#0891b2" }
+            { id: "ent_casa", nome: "CASA", tipo: "PF", cor: "#d97706" }
         ];
 
         const DEFAULT_LISTS = {
@@ -961,6 +979,11 @@
             lancamentos: {},
             tarefas: {},
             notas: {},
+            devedores: {},
+            recebimentos: {},
+            financiamentos: {},
+            veiculos: {},
+            alocacoes: {},
             listas: DEFAULT_LISTS,
             config: {
                 nomes: ["KEVIN"],
@@ -1146,6 +1169,11 @@
                 lancamentos: recordsWithIds(raw.lancamentos),
                 tarefas: recordsWithIds(raw.tarefas),
                 notas: recordsWithIds(raw.notas),
+                devedores: recordsWithIds(raw.devedores),
+                recebimentos: recordsWithIds(raw.recebimentos),
+                financiamentos: recordsWithIds(raw.financiamentos),
+                veiculos: recordsWithIds(raw.veiculos),
+                alocacoes: recordsWithIds(raw.alocacoes),
                 listas: listsAreManaged && hasStoredLists ? normalizedLists : { ...structuredCloneSafe(DEFAULT_LISTS), ...normalizedLists },
                 listasVirtuais: !listsAreManaged,
                 config: {
@@ -1163,7 +1191,7 @@
         function normalizeEntities(value) {
             const palette = ["#2563eb", "#0891b2", "#16a34a", "#d97706", "#ea580c", "#7c3aed", "#db2777", "#475569"];
             const usedIds = new Set();
-            return arrayFrom(value).map((entity, index) => {
+            return arrayFrom(value).filter(entity => String(entity?.tipo || "PF").toUpperCase() !== "PJ").map((entity, index) => {
                 const source = entity && typeof entity === "object" ? entity : { nome: String(entity || "") };
                 const nome = String(source.nome || source.name || "").trim().toUpperCase();
                 if (!nome) return null;
@@ -1468,8 +1496,7 @@
             renderDashboard();
             renderFinance();
             renderFinanceReport();
-            renderTasks();
-            renderNotes();
+            renderDebtors();
             renderSettings();
             updateNavigationCounts();
         }
@@ -2379,17 +2406,57 @@
             finally { deleteContext = null; showLoading(false); }
         }
 
+
+        function renderDebtors() {
+            const host = document.getElementById("debtors-list");
+            if (!host) return;
+            const items = recordsWithIds(dbLocal.devedores);
+            if (!items.length) {
+                host.innerHTML = '<div class="text-center text-muted py-4">Nenhuma dívida cadastrada.</div>';
+                return;
+            }
+            host.innerHTML = `<table class="table align-middle"><thead><tr><th>Devedor</th><th>Descrição</th><th>Valor</th><th>Recebido</th><th>Em aberto</th><th>Vencimento</th><th></th></tr></thead><tbody>${items.map(d => {
+                const total = Number(d.valor || 0), recebido = Number(d.recebido || 0), saldo = Math.max(0,total-recebido);
+                return `<tr><td class="fw-bold">${escapeHTML(d.nome || "")}</td><td>${escapeHTML(d.descricao || "")}</td><td>${formatCurrency(total)}</td><td>${formatCurrency(recebido)}</td><td class="fw-bold text-danger">${formatCurrency(saldo)}</td><td>${escapeHTML(d.vencimento || "—")}</td><td><button class="btn btn-sm btn-outline-primary" data-debtor-receive="${escapeHTML(d.id)}">Registrar pagamento</button></td></tr>`;
+            }).join("")}</tbody></table>`;
+            host.querySelectorAll("[data-debtor-receive]").forEach(button => button.addEventListener("click", async () => {
+                const item = items.find(x => x.id === button.dataset.debtorReceive);
+                if (!item) return;
+                const saldo = Math.max(0, Number(item.valor||0)-Number(item.recebido||0));
+                const raw = prompt(`Quanto ${item.nome} pagou? Saldo: ${formatCurrency(saldo)}`);
+                if (raw === null) return;
+                const valor = Number(String(raw).replace(",", "."));
+                if (!Number.isFinite(valor) || valor <= 0 || valor > saldo) { showToast("Informe um valor válido até o saldo em aberto.", "error"); return; }
+                await DataService.update("devedores", item.id, { recebido: Number(item.recebido||0)+valor, atualizadoEm: new Date().toISOString() });
+                await DataService.create("recebimentos", { devedorId:item.id, nome:item.nome, valor, data:todayString(), descricao:item.descricao||"" });
+                renderAll(); showToast("Pagamento registrado.");
+            }));
+        }
+
+        document.getElementById("btn-save-debtor")?.addEventListener("click", async () => {
+            const nome = document.getElementById("debtor-name")?.value.trim();
+            const descricao = document.getElementById("debtor-desc")?.value.trim();
+            const valor = Number(document.getElementById("debtor-total")?.value);
+            const vencimento = document.getElementById("debtor-due")?.value || "";
+            if (!nome || !Number.isFinite(valor) || valor <= 0) { showToast("Informe o nome e um valor válido.", "error"); return; }
+            try {
+                await DataService.create("devedores", { nome, descricao, valor, recebido:0, vencimento, criadoEm:new Date().toISOString() });
+                ["debtor-name","debtor-desc","debtor-total","debtor-due"].forEach(id => { const el=document.getElementById(id); if(el) el.value=""; });
+                renderAll(); showToast("Dívida cadastrada.");
+            } catch (error) { console.error(error); showToast("Não foi possível cadastrar a dívida.", "error"); }
+        });
+
         /* BACKUP */
         document.getElementById("btn-backup-header").addEventListener("click", exportBackup);
         document.getElementById("btn-export-backup").addEventListener("click", exportBackup);
         document.getElementById("input-import").addEventListener("change", importBackup);
 
         function exportBackup() {
-            const payload = { ...dbLocal, meta: { app: "Hub de Gestão Centralizada", versao: 1, exportadoEm: new Date().toISOString(), provider: runtimeProvider } };
+            const payload = { ...dbLocal, meta: { app: "Gestor Financeiro", versao: 1, exportadoEm: new Date().toISOString(), provider: runtimeProvider } };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
             const link = document.createElement("a");
             link.href = URL.createObjectURL(blob);
-            link.download = `HUB_GESTAO_BACKUP_${todayString()}.json`;
+            link.download = `GESTOR_FINANCEIRO_BACKUP_${todayString()}.json`;
             document.body.appendChild(link);
             link.click();
             link.remove();
@@ -2403,14 +2470,31 @@
             const reader = new FileReader();
             reader.onload = async loadEvent => {
                 try {
-                    const data = JSON.parse(loadEvent.target.result);
-                    if (!confirm("Importar este backup substituirá todos os dados atuais deste banco. Continuar?")) return;
-                    showLoading(true, "Restaurando backup...");
-                    await DataService.replaceAll(normalizeData(data));
-                    showToast("Backup restaurado com sucesso.");
+                    const imported = JSON.parse(loadEvent.target.result);
+                    if (!imported || typeof imported !== "object" || !imported.lancamentos) {
+                        throw new Error("O arquivo não contém a estrutura de backup esperada.");
+                    }
+                    const incoming = recordsWithIds(imported.lancamentos);
+                    const existing = recordsWithIds(dbLocal.lancamentos);
+                    const additions = Object.entries(incoming).filter(([key]) => !existing[key]);
+                    if (!confirm(`Backup reconhecido com ${Object.keys(incoming).length} lançamentos.\\nSerão adicionados ${additions.length} registros novos. Os registros já existentes serão mantidos sem duplicação. Nenhum dado atual será apagado. Continuar?`)) return;
+                    showLoading(true, "Importando backup sem apagar dados...");
+                    if (runtimeProvider === "firebase") {
+                        const updatesMap = {};
+                        additions.forEach(([key, value]) => updatesMap[`${APP_CONFIG.firebaseRoot}/lancamentos/${key}`] = value);
+                        if (Object.keys(updatesMap).length) await DataService.batchUpdate(updatesMap);
+                    } else {
+                        additions.forEach(([key, value]) => { dbLocal.lancamentos[key] = value; });
+                        if (runtimeProvider === "local") {
+                            localRawData = { ...(localRawData || {}), lancamentos: dbLocal.lancamentos };
+                            localStorage.setItem(APP_CONFIG.localStorageKey, JSON.stringify(localRawData));
+                        }
+                        renderAll();
+                    }
+                    showToast(`Importação concluída: ${additions.length} lançamentos adicionados.`);
                 } catch (error) {
                     console.error(error);
-                    showToast("Arquivo de backup inválido.", "error");
+                    showToast(error.message || "Arquivo de backup inválido.", "error");
                 } finally {
                     showLoading(false);
                     event.target.value = "";
@@ -2419,7 +2503,6 @@
             reader.readAsText(file);
         }
 
-        /* HELPERS DE MARCAÇÃO */
         function updateNavigationCounts() {
             const overdue = Object.values(dbLocal.lancamentos).filter(item => financeNature(item) === "despesa" && getFinanceStatus(item).semantic === "VENCIDO").length;
             const openTasks = Object.values(dbLocal.tarefas).filter(task => !task.concluida).length;
