@@ -715,7 +715,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                                 <div class="col-md-5"><label class="form-label" for="form-observacoes">Observação</label><input id="form-observacoes" class="form-control" placeholder="Opcional"></div>
                                 <div class="col-12">
                                     <details>
-                                        <summary class="small fw-800 text-muted-2" style="cursor:pointer">DIVIDIR DESPESA ENTRE RESPONSÁVEIS (OPCIONAL)</summary>
+                                        <summary class="small fw-800 text-muted-2" style="cursor:pointer">RATEAR ESTE LANÇAMENTO ENTRE PARTICIPANTES (DESPESA OU RECEITA)</summary>
                                         <div id="form-dividir-com" class="mt-2"></div>
                                     </details>
                                 </div>
@@ -771,6 +771,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         </div>
                     </div>
                     <div id="report-summary-grid" class="stat-grid"></div>
+                    <div class="panel mb-3"><div class="panel-header"><div><h2 class="panel-title">RATEIO MENSAL POR PARTICIPANTE</h2><p class="panel-subtitle">Receitas rateadas são abatidas das cotas de despesas do mesmo mês</p></div></div><div class="table-responsive"><table class="data-table"><thead><tr><th>Participante</th><th>Despesas</th><th>Crédito de receitas</th><th>Saldo líquido a pagar</th></tr></thead><tbody id="report-rateio-body"></tbody></table></div></div>
                     <div class="panel mb-3">
                         <div class="panel-body">
                             <div class="row g-2 align-items-end justify-content-center">
@@ -823,6 +824,37 @@ body { background:var(--canvas)!important; color:var(--ink); }
                     <div id="vehicle-list" class="panel-body"></div>
                 </div>
             </section>
+
+            <!-- MODAL: EDITAR VEÍCULO -->
+            <div class="modal fade" id="modal-vehicle-edit" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <div><h2 class="modal-title">EDITAR VEÍCULO / FINANCIAMENTO</h2><p class="small text-muted mb-0">As parcelas já pagas serão preservadas. As pendentes serão atualizadas.</p></div>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                        </div>
+                        <form id="form-edit-vehicle">
+                            <div class="modal-body">
+                                <input type="hidden" id="edit-vehicle-id">
+                                <div class="row g-3">
+                                    <div class="col-md-5"><label class="form-label" for="edit-vehicle-name">Veículo / identificação</label><input id="edit-vehicle-name" class="form-control" required></div>
+                                    <div class="col-md-3"><label class="form-label" for="edit-vehicle-plate">Placa</label><input id="edit-vehicle-plate" class="form-control"></div>
+                                    <div class="col-md-4"><label class="form-label" for="edit-vehicle-lender">Financeira / instituição</label><input id="edit-vehicle-lender" class="form-control"></div>
+                                    <div class="col-md-3"><label class="form-label" for="edit-vehicle-financed">Valor financiado</label><input id="edit-vehicle-financed" class="form-control currency-input" inputmode="decimal"></div>
+                                    <div class="col-6 col-md-3"><label class="form-label" for="edit-vehicle-count">Total de parcelas</label><input id="edit-vehicle-count" type="number" min="1" max="240" class="form-control" required></div>
+                                    <div class="col-6 col-md-3"><label class="form-label" for="edit-vehicle-installment">Valor da parcela</label><input id="edit-vehicle-installment" class="form-control currency-input" inputmode="decimal" required></div>
+                                    <div class="col-6 col-md-3"><label class="form-label" for="edit-vehicle-first-due">Primeiro vencimento</label><input id="edit-vehicle-first-due" type="date" class="form-control" required></div>
+                                    <div class="col-md-4"><label class="form-label" for="edit-vehicle-payer">Responsável</label><select id="edit-vehicle-payer" class="form-select" required></select></div>
+                                    <div class="col-md-4"><label class="form-label" for="edit-vehicle-entity">Entidade / classificação</label><select id="edit-vehicle-entity" class="form-select" required></select></div>
+                                    <div class="col-12"><label class="form-label" for="edit-vehicle-notes">Observações</label><input id="edit-vehicle-notes" class="form-control"></div>
+                                </div>
+                                <div class="alert alert-secondary small mt-3 mb-0">Se o financiamento já tiver parcelas pagas, elas não serão alteradas. Ao salvar, o sistema também verificará e criará somente as parcelas que estiverem faltando.</div>
+                            </div>
+                            <div class="modal-footer"><button type="button" class="btn btn-soft" data-bs-dismiss="modal">CANCELAR</button><button type="submit" class="btn btn-primary px-4">SALVAR ALTERAÇÕES</button></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
 
             <!-- TAREFAS -->
             <section class="app-page" id="page-tarefas">
@@ -1148,7 +1180,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
         let currentTaskView = "all";
         let currentTaskListId = "all";
         let deleteContext = null;
-        let modalFinanceEdit, modalTaskEdit, modalNoteEdit, modalDelete, modalStatement;
+        let modalFinanceEdit, modalTaskEdit, modalNoteEdit, modalDelete, modalStatement, modalVehicleEdit;
 
         const financeFilters = { entity: "all", status: "all", period: "month", date: "", search: "" };
         const noteFilters = { entity: "all", period: "all", search: "" };
@@ -1673,16 +1705,26 @@ body { background:var(--canvas)!important; color:var(--ink); }
         });
 
         function renderAll() {
-            populateSelects();
-            renderDashboard();
-            renderFinance();
-            renderFinanceReport();
-            renderTasks();
-            renderNotes();
-            renderSettings();
-            updateNavigationCounts();
-            renderFinanceDataQuality();
-            renderVehicles();
+            const steps = [
+                ["seletores", populateSelects],
+                ["visão geral", renderDashboard],
+                ["financeiro", renderFinance],
+                ["relatórios", renderFinanceReport],
+                ["tarefas", renderTasks],
+                ["notas", renderNotes],
+                ["configurações", renderSettings],
+                ["contadores", updateNavigationCounts],
+                ["veículos", renderVehicles]
+            ];
+            const failures = [];
+            steps.forEach(([name, render]) => {
+                try { render(); }
+                catch (error) {
+                    console.error(`Falha ao montar ${name}:`, error);
+                    failures.push(name);
+                }
+            });
+            if (failures.length) showToast(`Algumas áreas não foram atualizadas: ${failures.join(", ")}. Consulte o console.`, "error");
         }
 
         function populateSelects() {
@@ -2064,6 +2106,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 ["EM ABERTO", sumValues(open), "hourglass-split", "amber"]
             ].map(([label, value, icon, color]) => `<div class="stat-card"><div class="stat-card-top"><span class="stat-label">${label}</span><span class="stat-icon ${color}"><i class="bi bi-${icon}"></i></span></div><h2 class="stat-value">${formatCurrency(value)}</h2><div class="stat-foot">${items.length} movimento(s) no período</div></div>`).join("");
             document.getElementById("report-table-body").innerHTML = items.length ? items.map(item => financeRowHTML(item)).join("") : emptyTableRow(7, "Nenhum movimento neste período.");
+            renderParticipantRateio(items);
             const monthName = document.getElementById("report-month").selectedOptions[0]?.textContent || "";
             setText("report-caption", `${monthName} / ${document.getElementById("report-year").value} • ${items.length} movimento(s)`);
         }
@@ -2092,26 +2135,63 @@ body { background:var(--canvas)!important; color:var(--ink); }
             return result;
         }
 
+        // Rateio considera despesas como débito e receitas como crédito do participante.
+        // O crédito só compensa despesas dentro do mesmo mês/ano do lançamento.
+        function participantMonthlyBalance(items, participant) {
+            let expenses = 0;
+            let revenues = 0;
+            (items || []).forEach(item => {
+                const shares = calculateSplit(financeValue(item), item.divisao, item.pagante);
+                const amount = Number(shares[participant] || 0);
+                if (financeNature(item) === "receita") revenues += amount;
+                else expenses += amount;
+            });
+            return { expenses, revenues, net: expenses - revenues };
+        }
+
+        function renderParticipantRateio(items) {
+            const body = document.getElementById("report-rateio-body");
+            if (!body) return;
+            const names = [...new Set([
+                ...(dbLocal.config.nomes || []),
+                ...((items || []).flatMap(item => {
+                    const shares = calculateSplit(financeValue(item), item.divisao, item.pagante);
+                    return Object.keys(shares);
+                }))
+            ])];
+            body.innerHTML = names.map(name => {
+                const balance = participantMonthlyBalance(items, name);
+                if (!balance.expenses && !balance.revenues) return "";
+                return `<tr><td class="fw-bold">${escapeHTML(name)}</td><td>${formatCurrency(balance.expenses)}</td><td class="amount receita">${formatCurrency(balance.revenues)}</td><td class="fw-900 ${balance.net < 0 ? "receita" : ""}">${formatCurrency(balance.net)}</td></tr>`;
+            }).filter(Boolean).join("") || emptyTableRow(4, "Nenhum rateio encontrado neste mês.");
+        }
+
         function openStatement() {
             const payer = document.getElementById("report-payer").value;
             if (!payer) return showToast("Selecione um responsável.", "info");
-            let total = 0;
-            const rows = reportItems().filter(item => financeNature(item) === "despesa").map(item => {
+            let expenses = 0;
+            let revenues = 0;
+            const rows = reportItems().map(item => {
                 const share = calculateSplit(financeValue(item), item.divisao, item.pagante)[payer] || 0;
                 if (!share) return "";
-                total += share;
-                return `<tr><td>${formatDate(item.vencimento)}</td><td>${escapeHTML(financeDescription(item))}</td><td>${escapeHTML(getEntity(financeEntityId(item)).nome)}</td><td class="text-end fw-900">${formatCurrency(share)}</td></tr>`;
+                const isRevenue = financeNature(item) === "receita";
+                if (isRevenue) revenues += share;
+                else expenses += share;
+                return `<tr><td>${formatDate(item.vencimento)}</td><td>${isRevenue ? "RECEITA / CRÉDITO" : "DESPESA"}</td><td>${escapeHTML(financeDescription(item))}</td><td class="text-end fw-900 ${isRevenue ? "receita" : ""}">${isRevenue ? "− " : ""}${formatCurrency(share)}</td></tr>`;
             }).filter(Boolean).join("");
+            const net = expenses - revenues;
             const month = document.getElementById("report-month").selectedOptions[0]?.textContent || "";
             const year = document.getElementById("report-year").value;
-            document.getElementById("statement-header").innerHTML = `<h2 class="m-0 fw-900">${escapeHTML(payer)}</h2><p class="m-0 mt-1 small text-white-50">EXTRATO • ${escapeHTML(month)} / ${escapeHTML(year)}</p>`;
-            document.getElementById("statement-table").innerHTML = `<table class="data-table"><thead><tr><th>Data</th><th>Descrição</th><th>Entidade</th><th class="text-end">Valor</th></tr></thead><tbody>${rows || emptyTableRow(4, "Nenhum valor atribuído a este responsável.")}</tbody></table>`;
-            setText("statement-total", formatCurrency(total));
+            document.getElementById("statement-header").innerHTML = `<h2 class="m-0 fw-900">${escapeHTML(payer)}</h2><p class="m-0 mt-1 small text-white-50">EXTRATO DE RATEIO • ${escapeHTML(month)} / ${escapeHTML(year)}</p><div class="d-flex flex-wrap gap-3 mt-3 small"><span>Despesas: <strong>${formatCurrency(expenses)}</strong></span><span>Créditos: <strong>${formatCurrency(revenues)}</strong></span><span>Saldo: <strong>${formatCurrency(net)}</strong></span></div>`;
+            document.getElementById("statement-table").innerHTML = `<table class="data-table"><thead><tr><th>Data</th><th>Tipo</th><th>Descrição</th><th class="text-end">Valor rateado</th></tr></thead><tbody>${rows || emptyTableRow(4, "Nenhum valor atribuído a este participante.")}</tbody></table>`;
+            const totalLabel = document.querySelector("#modal-statement .modal-body .border strong");
+            if (totalLabel) totalLabel.textContent = net < 0 ? "CRÉDITO DO PARTICIPANTE" : "SALDO LÍQUIDO A PAGAR";
+            setText("statement-total", formatCurrency(Math.abs(net)));
             modalStatement.show();
         }
 
 
-        /* VEÍCULOS E FINANCIAMENTOS — usa lançamentos existentes como fonte única das parcelas */
+        /* VEÍCULOS E FINANCIAMENTOS — cadastro, edição e reparo idempotente de parcelas */
         document.getElementById("form-novo-veiculo").addEventListener("submit", async event => {
             event.preventDefault();
             const nome = document.getElementById("vehicle-name").value.trim().toUpperCase();
@@ -2121,57 +2201,41 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const primeiroVencimento = document.getElementById("vehicle-first-due").value;
             const responsavel = document.getElementById("vehicle-payer").value;
             const entidadeId = document.getElementById("vehicle-entity").value;
+            const placa = document.getElementById("vehicle-plate").value.trim().toUpperCase();
             if (!nome || !primeiroVencimento || !responsavel || !entidadeId || valorParcela <= 0) {
                 return showToast("Confira os campos obrigatórios e o valor da parcela.", "error");
             }
             const jaExiste = Object.values(dbLocal.veiculos || {}).some(v =>
                 normalizeText(v.nome) === normalizeText(nome) &&
-                normalizeText(v.placa || "") === normalizeText(document.getElementById("vehicle-plate").value.trim())
+                normalizeText(v.placa || "") === normalizeText(placa)
             );
-            if (jaExiste) return showToast("Já existe um veículo com essa identificação e placa.", "info");
+            if (jaExiste) return showToast("Já existe um veículo com essa identificação e placa. Use EDITAR para corrigir ou completar o cadastro.", "info");
 
             const veiculoId = createId("veiculo");
             const grupoId = createId("grupo_veiculo");
             const categoria = dbLocal.config.categorias.find(c => normalizeText(c) === "veículos" || normalizeText(c) === "veiculos") || dbLocal.config.categorias[0] || "VEÍCULOS";
             const vehicle = {
-                id: veiculoId, nome,
-                placa: document.getElementById("vehicle-plate").value.trim().toUpperCase(),
+                id: veiculoId, nome, placa,
                 instituicao: document.getElementById("vehicle-lender").value.trim().toUpperCase(),
                 valorFinanciado, quantidade, valorParcela, primeiroVencimento,
-                responsavel, entidadeId, grupoId,
+                responsavel, entidadeId, grupoId, categoria,
                 observacoes: document.getElementById("vehicle-notes").value.trim(),
                 criadoEm: new Date().toISOString()
             };
-            showLoading(true, "Cadastrando veículo e parcelas...");
+            showLoading(true, "Cadastrando veículo e gerando parcelas...");
             try {
                 await DataService.create("veiculos", vehicle);
-                for (let index = 0; index < quantidade; index++) {
-                    await DataService.create("lancamentos", {
-                        groupId, veiculoId,
-                        desc: `FINANCIAMENTO ${nome}${vehicle.placa ? " - " + vehicle.placa : ""} (${index + 1}/${quantidade})`,
-                        vencimento: addMonthsClamped(primeiroVencimento, index),
-                        valor: valorParcela, categoria, pagante: responsavel,
-                        status: dbLocal.config.statusPendente,
-                        entidadeId, natureza: "despesa",
-                        observacoes: `Parcela ${index + 1}/${quantidade} • vinculada ao cadastro do veículo ${nome}`,
-                        divisao: [responsavel],
-                        criadoEm: new Date().toISOString()
-                    });
-                }
-                // Atualiza a visualização explicitamente após concluir a gravação.
-                // No Firebase, o listener também sincroniza os dados; no modo local,
-                // cada gravação atualiza o estado persistido no navegador.
-                renderVehicles();
-                renderFinance();
-                renderDashboard();
+                // Usa o mesmo fluxo de recuperação para garantir todas as parcelas sem duplicar.
+                const created = await ensureVehicleInstallments({ ...vehicle, id: veiculoId });
                 event.target.reset();
                 document.getElementById("vehicle-count").value = "1";
                 document.getElementById("vehicle-first-due").value = todayString();
-                showToast(`${quantidade} parcela(s) vinculada(s) ao veículo. Confira também no Financeiro.`);
-                renderVehicles();
+                renderAll();
+                showToast(`Veículo cadastrado. ${created} parcela(s) gerada(s); confira o financeiro.`);
             } catch (error) {
-                console.error(error);
-                showToast("Falha ao concluir o cadastro ou gerar todas as parcelas. O veículo ou parte das parcelas pode já ter sido salvo. Não cadastre novamente antes de conferir a lista de veículos e o financeiro.", "error");
+                console.error("Erro ao cadastrar veículo/parcelas:", error);
+                showToast(`O veículo pode ter sido salvo, mas houve falha nas parcelas: ${error.message || "erro de gravação"}. Use CONFERIR/GERAR PARCELAS no cadastro existente.`, "error");
+                try { renderVehicles(); } catch (renderError) { console.error(renderError); }
             } finally { showLoading(false); }
         });
 
@@ -2180,6 +2244,134 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 item.veiculoId === vehicle.id || (vehicle.grupoId && item.groupId === vehicle.grupoId)
             );
         }
+
+        function vehicleInstallmentNumber(item) {
+            if (Number(item.parcelaNumero) > 0) return Number(item.parcelaNumero);
+            const match = String(item.desc || item.descricao || "").match(/\((\d+)\s*\/\s*\d+\)\s*$/);
+            return match ? Number(match[1]) : 0;
+        }
+
+        async function ensureVehicleInstallments(vehicle) {
+            const current = vehicleInstallments(vehicle);
+            const used = new Set(current.map(vehicleInstallmentNumber).filter(Boolean));
+            // Registros antigos sem o número explícito são preservados e considerados pela ordem.
+            if (current.length && !used.size) {
+                current.sort((a,b) => String(a.vencimento || "").localeCompare(String(b.vencimento || "")))
+                    .forEach((item,index) => used.add(index + 1));
+            }
+            const quantity = Math.max(1, Math.min(240, Number(vehicle.quantidade || 1)));
+            const groupId = vehicle.grupoId || createId("grupo_veiculo");
+            const category = vehicle.categoria || dbLocal.config.categorias.find(c => normalizeText(c) === "veículos" || normalizeText(c) === "veiculos") || dbLocal.config.categorias[0] || "VEÍCULOS";
+            if (!vehicle.grupoId) await DataService.update("veiculos", vehicle.id, { grupoId, categoria: category });
+            let created = 0;
+            for (let index = 1; index <= quantity; index++) {
+                if (used.has(index)) continue;
+                const due = addMonthsClamped(vehicle.primeiroVencimento, index - 1);
+                const description = `FINANCIAMENTO ${vehicle.nome}${vehicle.placa ? " - " + vehicle.placa : ""} (${index}/${quantity})`;
+                await DataService.create("lancamentos", {
+                    groupId, veiculoId: vehicle.id,
+                    parcelaNumero: index, totalParcelas: quantity,
+                    desc: description, vencimento: due,
+                    valor: Number(vehicle.valorParcela || 0), categoria,
+                    pagante: vehicle.responsavel || "",
+                    status: dbLocal.config.statusPendente,
+                    entidadeId: vehicle.entidadeId || "",
+                    natureza: "despesa",
+                    observacoes: `Parcela ${index}/${quantity} • vinculada ao veículo ${vehicle.nome}`,
+                    divisao: vehicle.responsavel ? [vehicle.responsavel] : [],
+                    criadoEm: new Date().toISOString()
+                });
+                created++;
+            }
+            return created;
+        }
+
+        window.repairVehicleInstallments = async id => {
+            const vehicle = dbLocal.veiculos[id];
+            if (!vehicle) return;
+            if (!vehicle.primeiroVencimento || !Number(vehicle.valorParcela) || !vehicle.responsavel || !vehicle.entidadeId) {
+                window.openVehicleEdit(id);
+                return showToast("Complete os dados do financiamento antes de gerar as parcelas.", "info");
+            }
+            showLoading(true, "Conferindo parcelas do veículo...");
+            try {
+                const created = await ensureVehicleInstallments(vehicle);
+                renderAll();
+                showToast(created ? `${created} parcela(s) que faltavam foram geradas.` : "Todas as parcelas já estão cadastradas. Nenhuma duplicidade foi criada.");
+            } catch (error) {
+                console.error("Erro ao reparar parcelas:", error);
+                showToast(`Não foi possível gerar as parcelas: ${error.message || "erro de gravação"}. Verifique as permissões do banco.`, "error");
+            } finally { showLoading(false); }
+        };
+
+        window.openVehicleEdit = id => {
+            const vehicle = dbLocal.veiculos[id];
+            if (!vehicle) return;
+            setValue("edit-vehicle-id", id);
+            setValue("edit-vehicle-name", vehicle.nome || "");
+            setValue("edit-vehicle-plate", vehicle.placa || "");
+            setValue("edit-vehicle-lender", vehicle.instituicao || "");
+            setValue("edit-vehicle-financed", Number(vehicle.valorFinanciado || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
+            setValue("edit-vehicle-count", vehicle.quantidade || 1);
+            setValue("edit-vehicle-installment", Number(vehicle.valorParcela || 0).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
+            setValue("edit-vehicle-first-due", vehicle.primeiroVencimento || "");
+            setValue("edit-vehicle-payer", vehicle.responsavel || "");
+            setValue("edit-vehicle-entity", vehicle.entidadeId || "");
+            setValue("edit-vehicle-notes", vehicle.observacoes || "");
+            modalVehicleEdit.show();
+        };
+
+        document.getElementById("form-edit-vehicle").addEventListener("submit", async event => {
+            event.preventDefault();
+            const id = document.getElementById("edit-vehicle-id").value;
+            const original = dbLocal.veiculos[id];
+            if (!original) return;
+            const updated = {
+                ...original,
+                nome: document.getElementById("edit-vehicle-name").value.trim().toUpperCase(),
+                placa: document.getElementById("edit-vehicle-plate").value.trim().toUpperCase(),
+                instituicao: document.getElementById("edit-vehicle-lender").value.trim().toUpperCase(),
+                valorFinanciado: parseCurrency(document.getElementById("edit-vehicle-financed").value),
+                quantidade: Math.max(1, Math.min(240, Number.parseInt(document.getElementById("edit-vehicle-count").value, 10) || 1)),
+                valorParcela: parseCurrency(document.getElementById("edit-vehicle-installment").value),
+                primeiroVencimento: document.getElementById("edit-vehicle-first-due").value,
+                responsavel: document.getElementById("edit-vehicle-payer").value,
+                entidadeId: document.getElementById("edit-vehicle-entity").value,
+                observacoes: document.getElementById("edit-vehicle-notes").value.trim(),
+                atualizadoEm: new Date().toISOString()
+            };
+            if (!updated.nome || !updated.primeiroVencimento || !updated.responsavel || !updated.entidadeId || updated.valorParcela <= 0) {
+                return showToast("Confira os campos obrigatórios e o valor da parcela.", "error");
+            }
+            showLoading(true, "Salvando alterações do veículo...");
+            try {
+                await DataService.update("veiculos", id, updated);
+                // Atualiza somente parcelas em aberto; histórico pago não é reescrito.
+                const linked = vehicleInstallments({ ...updated, id });
+                const updates = {};
+                linked.forEach(item => {
+                    if (getFinanceStatus(item).semantic === "PAGO") return;
+                    const number = vehicleInstallmentNumber(item) || (linked.indexOf(item) + 1);
+                    const desc = `FINANCIAMENTO ${updated.nome}${updated.placa ? " - " + updated.placa : ""} (${number}/${updated.quantidade})`;
+                    updates[`${APP_CONFIG.firebaseRoot}/lancamentos/${item.id}`] = {
+                        ...item, veiculoId: id, groupId: updated.grupoId || item.groupId,
+                        parcelaNumero: number, totalParcelas: updated.quantidade,
+                        desc, valor: updated.valorParcela,
+                        vencimento: addMonthsClamped(updated.primeiroVencimento, number - 1),
+                        pagante: updated.responsavel, entidadeId: updated.entidadeId,
+                        observacoes: `Parcela ${number}/${updated.quantidade} • vinculada ao veículo ${updated.nome}`
+                    };
+                });
+                if (Object.keys(updates).length) await DataService.batchUpdate(updates);
+                const created = await ensureVehicleInstallments(updated);
+                modalVehicleEdit.hide();
+                renderAll();
+                showToast(`Veículo atualizado. ${created} parcela(s) faltante(s) gerada(s).`);
+            } catch (error) {
+                console.error("Erro ao editar veículo:", error);
+                showToast(`Não foi possível concluir a edição: ${error.message || "erro de gravação"}.`, "error");
+            } finally { showLoading(false); }
+        });
 
         function renderVehicles() {
             const list = document.getElementById("vehicle-list");
@@ -2201,6 +2393,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         <div class="small text-muted">${escapeHTML(vehicle.placa || "Sem placa")} ${vehicle.instituicao ? " • " + escapeHTML(vehicle.instituicao) : ""}</div></div>
                         <span class="meta-badge">${paid.length}/${installments.length} PAGAS</span>
                     </div>
+                    ${installments.length === 0 ? `<div class="alert alert-warning py-2 small mt-3 mb-2">Este veículo ainda não possui parcelas financeiras vinculadas. Use <strong>CONFERIR / GERAR PARCELAS</strong> para completar o lançamento.</div>` : ""}
                     <div class="progress my-3" style="height:8px"><div class="progress-bar" role="progressbar" style="width:${progress}%;background:#a87512" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"></div></div>
                     <div class="row g-2 small">
                         <div class="col-6 col-md-3"><span class="text-muted d-block">Valor da parcela</span><strong>${formatCurrency(Number(vehicle.valorParcela || 0))}</strong></div>
@@ -2212,7 +2405,11 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         <div><label class="form-label mb-1" for="vehicle-payoff-${escapeHTML(vehicle.id)}">Saldo para quitação (informado)</label>
                         <div class="input-group input-group-sm" style="max-width:220px"><input id="vehicle-payoff-${escapeHTML(vehicle.id)}" class="form-control" inputmode="decimal" value="${Number(saldoQuitacao).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}"><button class="btn btn-soft" type="button" onclick="window.saveVehiclePayoff('${escapeHTML(vehicle.id)}')">SALVAR</button></div>
                         <small class="text-muted">Saldo estimado em lançamentos: ${formatCurrency(pendingValue)}</small></div>
-                        <button class="btn btn-soft btn-sm" type="button" onclick="window.openVehicleFinance('${escapeHTML(vehicle.id)}')"><i class="bi bi-list-check me-1"></i> VER PARCELAS NO FINANCEIRO</button>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-soft btn-sm" type="button" onclick="window.openVehicleEdit('${escapeHTML(vehicle.id)}')"><i class="bi bi-pencil me-1"></i> EDITAR</button>
+                            <button class="btn btn-outline-warning btn-sm" type="button" onclick="window.repairVehicleInstallments('${escapeHTML(vehicle.id)}')"><i class="bi bi-arrow-repeat me-1"></i> CONFERIR / GERAR PARCELAS</button>
+                            <button class="btn btn-soft btn-sm" type="button" onclick="window.openVehicleFinance('${escapeHTML(vehicle.id)}')"><i class="bi bi-list-check me-1"></i> VER NO FINANCEIRO</button>
+                        </div>
                     </div>
                     ${vehicle.observacoes ? `<div class="small text-muted mt-2">${escapeHTML(vehicle.observacoes)}</div>` : ""}
                 </div>`;
@@ -2824,6 +3021,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
             modalNoteEdit = new bootstrap.Modal(document.getElementById("modal-note-edit"));
             modalDelete = new bootstrap.Modal(document.getElementById("modal-delete"));
             modalStatement = new bootstrap.Modal(document.getElementById("modal-statement"));
+            modalVehicleEdit = new bootstrap.Modal(document.getElementById("modal-vehicle-edit"));
             document.querySelectorAll(".currency-input").forEach(applyCurrencyMask);
             document.getElementById("form-vencimento").value = todayString();
             document.getElementById("task-due").value = todayString();
