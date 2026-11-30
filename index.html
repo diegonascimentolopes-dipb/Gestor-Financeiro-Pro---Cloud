@@ -323,6 +323,18 @@
         .integration-state i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--ink); color: #fff; }
 
         .modal-content { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 25px 80px rgba(15,23,42,.22); }
+        /* Edição financeira: modal amplo, com rolagem interna e ações sempre acessíveis. */
+        #modal-finance-edit .modal-dialog { width: min(1140px, calc(100vw - 24px)); max-width: 1140px; margin: 12px auto; }
+        #modal-finance-edit .modal-content { max-height: calc(100dvh - 24px); display: flex; flex-direction: column; }
+        #modal-finance-edit form { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; overflow: hidden; }
+        #modal-finance-edit .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+        #modal-finance-edit .modal-header, #modal-finance-edit .modal-footer { flex: 0 0 auto; background: #fff; }
+        #modal-finance-edit .modal-footer { position: sticky; bottom: 0; z-index: 2; }
+        @media (max-width: 767px) {
+            #modal-finance-edit .modal-dialog { width: calc(100vw - 12px); margin: 6px auto; }
+            #modal-finance-edit .modal-content { max-height: calc(100dvh - 12px); }
+            #modal-finance-edit .modal-body { padding: 14px; }
+        }
         .modal-header { padding: 18px 20px; border-color: var(--line); }
         .modal-title { font-size: 1rem; font-weight: 900; letter-spacing: -.03em; }
         .modal-body { padding: 20px; }
@@ -708,7 +720,14 @@ body { background:var(--canvas)!important; color:var(--ink); }
                                 <div class="col-md-6"><label class="form-label" for="form-desc">Descrição</label><input id="form-desc" class="form-control" placeholder="Ex.: Conta de energia" required></div>
                                 <div class="col-6 col-md-3"><label class="form-label" for="form-vencimento">Vencimento</label><input type="date" id="form-vencimento" class="form-control" required></div>
                                 <div class="col-6 col-md-3"><label class="form-label" for="form-valor">Valor por parcela</label><input id="form-valor" class="form-control currency-input" inputmode="decimal" placeholder="0,00" required></div>
-                                <div class="col-6 col-md-2"><label class="form-label" for="form-qtd-parcelas">Parcelas</label><input type="number" id="form-qtd-parcelas" class="form-control" value="1" min="1" max="120"></div>
+                                <div class="col-6 col-md-2"><label class="form-label" id="form-count-label" for="form-qtd-parcelas">Parcelas</label><input type="number" id="form-qtd-parcelas" class="form-control" value="1" min="1" max="120"></div>
+                                <div class="col-12 col-md-4 d-flex align-items-end">
+                                    <div class="form-check form-switch border rounded-3 px-3 py-2 w-100">
+                                        <input class="form-check-input ms-0 me-2" type="checkbox" role="switch" id="form-recorrente">
+                                        <label class="form-check-label small fw-bold" for="form-recorrente">DESPESA RECORRENTE MENSAL</label>
+                                        <div class="small text-muted mt-1" id="form-recorrente-help">Gera os próximos meses automaticamente no cadastro (até 120 ocorrências).</div>
+                                    </div>
+                                </div>
                                 <div class="col-6 col-md-4"><label class="form-label" for="form-categoria">Categoria</label><select id="form-categoria" class="form-select" required></select></div>
                                 <div class="col-6 col-md-4"><label class="form-label" for="form-pagante">Responsável / pagante</label><select id="form-pagante" class="form-select" required></select></div>
                                 <div class="col-6 col-md-3"><label class="form-label" for="form-status">Status</label><select id="form-status" class="form-select" required></select></div>
@@ -1007,7 +1026,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
 
     <!-- MODAL: LANÇAMENTO -->
     <div class="modal fade" id="modal-finance-edit" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header"><h2 class="modal-title">EDITAR LANÇAMENTO</h2><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
                 <form id="form-edit-finance">
@@ -1024,7 +1043,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                             <div class="col-md-5"><label class="form-label" for="edit-finance-payer">Responsável</label><select id="edit-finance-payer" class="form-select" required></select></div>
                             <div class="col-md-7"><label class="form-label" for="edit-finance-notes">Observação</label><input id="edit-finance-notes" class="form-control"></div>
                             <div class="col-12"><label class="form-label">Divisão</label><div id="edit-finance-split"></div></div>
-                            <div class="col-12" id="edit-group-box" style="display:none"><div class="form-check p-3 border rounded-3 bg-light"><input class="form-check-input ms-0 me-2" type="checkbox" id="edit-finance-group"><label class="form-check-label small fw-bold" for="edit-finance-group">Aplicar valores, categoria, entidade e status em todas as parcelas deste grupo</label></div></div>
+                            <div class="col-12" id="edit-group-box" style="display:none"><div class="form-check p-3 border rounded-3 bg-light"><input class="form-check-input ms-0 me-2" type="checkbox" id="edit-finance-group"><label class="form-check-label small fw-bold" for="edit-finance-group">Aplicar alterações em todas as parcelas / ocorrências desta série</label></div></div>
                         </div>
                     </div>
                     <div class="modal-footer"><button type="button" class="btn btn-soft" data-bs-dismiss="modal">CANCELAR</button><button type="submit" class="btn btn-primary px-4">SALVAR ALTERAÇÕES</button></div>
@@ -1847,28 +1866,59 @@ body { background:var(--canvas)!important; color:var(--ink); }
             renderFinance();
         });
 
+        function updateRecurringFormState() {
+            const recurringInput = document.getElementById("form-recorrente");
+            const natureInput = document.getElementById("form-natureza");
+            const countLabel = document.getElementById("form-count-label");
+            const help = document.getElementById("form-recorrente-help");
+            if (!recurringInput || !natureInput) return;
+            const isExpense = natureInput.value === "despesa";
+            recurringInput.disabled = !isExpense;
+            if (!isExpense) recurringInput.checked = false;
+            if (recurringInput.checked && Number(document.getElementById("form-qtd-parcelas").value) <= 1) {
+                document.getElementById("form-qtd-parcelas").value = "12";
+            }
+            if (countLabel) countLabel.textContent = recurringInput.checked ? "Meses recorrentes" : "Parcelas";
+            if (help) help.textContent = recurringInput.checked
+                ? "Serão criados lançamentos mensais individuais, já programados no financeiro, com o mesmo valor e rateio."
+                : "Marque para programar despesas mensais como aluguel, internet, condomínio e assinaturas.";
+        }
+        document.getElementById("form-recorrente").addEventListener("change", updateRecurringFormState);
+        document.getElementById("form-natureza").addEventListener("change", updateRecurringFormState);
+        updateRecurringFormState();
+
         document.getElementById("form-novo-lancamento").addEventListener("submit", async event => {
             event.preventDefault();
             const value = parseCurrency(document.getElementById("form-valor").value);
-            const installments = Math.max(1, Number.parseInt(document.getElementById("form-qtd-parcelas").value, 10) || 1);
+            const installments = Math.max(1, Math.min(120, Number.parseInt(document.getElementById("form-qtd-parcelas").value, 10) || 1));
+            const nature = document.getElementById("form-natureza").value;
+            const recurring = document.getElementById("form-recorrente").checked && nature === "despesa";
+            if (document.getElementById("form-recorrente").checked && nature !== "despesa") {
+                return showToast("A recorrência mensal está disponível para despesas. Para receitas, desmarque essa opção.", "info");
+            }
             if (value <= 0) return showToast("Informe um valor maior que zero.", "error");
             const firstDate = document.getElementById("form-vencimento").value;
-            const groupId = installments > 1 ? createId("grupo") : null;
+            const groupId = (installments > 1 || recurring) ? createId(recurring ? "recorrencia" : "grupo") : null;
             const baseDescription = document.getElementById("form-desc").value.trim().toUpperCase();
             const split = captureSplit("form-dividir-com");
-            showLoading(true, "Salvando lançamento...");
+            showLoading(true, recurring ? "Criando despesas recorrentes..." : "Salvando lançamento...");
             try {
                 for (let index = 0; index < installments; index++) {
                     await DataService.create("lancamentos", {
                         groupId,
-                        desc: `${baseDescription}${installments > 1 ? ` (${index + 1}/${installments})` : ""}`,
+                        recorrente: recurring,
+                        recorrenciaId: recurring ? groupId : null,
+                        recorrenciaTipo: recurring ? "mensal" : null,
+                        recorrenciaIndice: recurring ? index + 1 : null,
+                        recorrenciaTotal: recurring ? installments : null,
+                        desc: `${baseDescription}${(installments > 1 || recurring) ? ` (${index + 1}/${installments})` : ""}`,
                         vencimento: addMonthsClamped(firstDate, index),
                         valor: value,
                         categoria: document.getElementById("form-categoria").value,
                         pagante: document.getElementById("form-pagante").value,
                         status: document.getElementById("form-status").value,
                         entidadeId: document.getElementById("form-entidade").value,
-                        natureza: document.getElementById("form-natureza").value,
+                        natureza: nature,
                         observacoes: document.getElementById("form-observacoes").value.trim(),
                         divisao: split,
                         criadoEm: new Date().toISOString()
@@ -1876,11 +1926,13 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 }
                 event.target.reset();
                 document.getElementById("form-qtd-parcelas").value = "1";
+                document.getElementById("form-recorrente").checked = false;
+                updateRecurringFormState();
                 document.getElementById("form-vencimento").value = todayString();
             document.getElementById("vehicle-first-due").value = todayString();
                 renderSplitOptions("form-dividir-com", dbLocal.config.nomes);
                 closeFinanceForm();
-                showToast(installments > 1 ? `${installments} parcelas cadastradas.` : "Lançamento cadastrado.");
+                showToast(recurring ? `${installments} despesas recorrentes mensais programadas.` : (installments > 1 ? `${installments} parcelas cadastradas.` : "Lançamento cadastrado."));
             } catch (error) {
                 console.error(error);
                 showToast("Não foi possível salvar o lançamento.", "error");
