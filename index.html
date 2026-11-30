@@ -2272,7 +2272,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                     groupId, veiculoId: vehicle.id,
                     parcelaNumero: index, totalParcelas: quantity,
                     desc: description, vencimento: due,
-                    valor: Number(vehicle.valorParcela || 0), categoria,
+                    valor: Number(vehicle.valorParcela || 0), categoria: category,
                     pagante: vehicle.responsavel || "",
                     status: dbLocal.config.statusPendente,
                     entidadeId: vehicle.entidadeId || "",
