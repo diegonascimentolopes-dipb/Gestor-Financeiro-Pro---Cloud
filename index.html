@@ -2158,6 +2158,12 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         criadoEm: new Date().toISOString()
                     });
                 }
+                // Atualiza a visualização explicitamente após concluir a gravação.
+                // No Firebase, o listener também sincroniza os dados; no modo local,
+                // cada gravação atualiza o estado persistido no navegador.
+                renderVehicles();
+                renderFinance();
+                renderDashboard();
                 event.target.reset();
                 document.getElementById("vehicle-count").value = "1";
                 document.getElementById("vehicle-first-due").value = todayString();
@@ -2165,7 +2171,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 renderVehicles();
             } catch (error) {
                 console.error(error);
-                showToast("O veículo foi iniciado, mas houve falha ao gerar todas as parcelas. Confira os lançamentos antes de tentar novamente para evitar duplicidade.", "error");
+                showToast("Falha ao concluir o cadastro ou gerar todas as parcelas. O veículo ou parte das parcelas pode já ter sido salvo. Não cadastre novamente antes de conferir a lista de veículos e o financeiro.", "error");
             } finally { showLoading(false); }
         });
 
@@ -2795,10 +2801,16 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const openTasks = Object.values(dbLocal.tarefas).filter(task => !task.concluida).length;
             const financeBadge = document.getElementById("nav-overdue-count");
             const taskBadge = document.getElementById("nav-task-count");
-            financeBadge.textContent = overdue;
-            financeBadge.style.display = overdue ? "inline-block" : "none";
-            taskBadge.textContent = openTasks;
-            taskBadge.style.display = openTasks ? "inline-block" : "none";
+            if (financeBadge) {
+                financeBadge.textContent = overdue;
+                financeBadge.style.display = overdue ? "inline-block" : "none";
+            }
+            // O contador de tarefas pode não existir no menu desta versão.
+            // A ausência do elemento não pode interromper a montagem dos demais módulos.
+            if (taskBadge) {
+                taskBadge.textContent = openTasks;
+                taskBadge.style.display = openTasks ? "inline-block" : "none";
+            }
         }
 
         function setValue(id, value) { const element = document.getElementById(id); if (element) element.value = value ?? ""; }
