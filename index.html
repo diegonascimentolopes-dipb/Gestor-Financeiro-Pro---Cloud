@@ -1074,33 +1074,61 @@ main.container{max-width:1440px!important;padding-top:28px!important;padding-bot
             async start() {
                 showLoading(true, "Sincronizando dados...");
                 if (runtimeProvider === "firebase") {
-                    onValue(firebaseRootRef, snapshot => {
-                        dbLocal = normalizeData(snapshot.val() || DEFAULT_DATA);
-                        setConnectionState("cloud");
-                        renderAll();
-                        showLoading(false);
-                    }, error => {
-                        console.error(error);
+                    try {
+                        onValue(firebaseRootRef, snapshot => {
+                            try {
+                                dbLocal = normalizeData(snapshot.val() || DEFAULT_DATA);
+                                setConnectionState("cloud");
+                                renderAll();
+                                showLoading(false);
+                            } catch (renderError) {
+                                console.error("Erro ao montar a interface após sincronizar:", renderError);
+                                setConnectionState("offline");
+                                showLoading(false);
+                                showToast("Os dados foram recebidos, mas houve um erro ao exibir a tela. Recarregue e verifique o console.", "error");
+                            }
+                        }, error => {
+                            console.error("Erro de leitura do Firebase:", error);
+                            setConnectionState("offline");
+                            showLoading(false);
+                            showToast("Falha ao ler o Firebase. Verifique conexão, login e regras de acesso.", "error");
+                        });
+                    } catch (listenError) {
+                        console.error("Não foi possível iniciar a leitura do Firebase:", listenError);
                         setConnectionState("offline");
                         showLoading(false);
-                        showToast("Não foi possível sincronizar com o banco atual.", "error");
-                    });
+                        showToast("Não foi possível iniciar a sincronização com o Firebase.", "error");
+                    }
                     return;
                 }
 
                 if (runtimeProvider === "local") {
-                    localRawData = loadLocalData();
-                    dbLocal = normalizeData(localRawData);
-                    setConnectionState("local");
-                    renderAll();
-                    showLoading(false);
+                    try {
+                        localRawData = loadLocalData();
+                        dbLocal = normalizeData(localRawData);
+                        setConnectionState("local");
+                        renderAll();
+                    } catch (localError) {
+                        console.error("Erro ao carregar o modo de teste:", localError);
+                        setConnectionState("offline");
+                        showToast("Erro ao abrir o modo de teste. Consulte o console.", "error");
+                    } finally {
+                        showLoading(false);
+                    }
                     return;
                 }
 
                 if (runtimeProvider === "gas") {
-                    await this.syncGas();
-                    clearInterval(gasTimer);
-                    gasTimer = setInterval(() => this.syncGas(false), APP_CONFIG.gasPollingMs);
+                    try {
+                        await this.syncGas();
+                        clearInterval(gasTimer);
+                        gasTimer = setInterval(() => this.syncGas(false), APP_CONFIG.gasPollingMs);
+                    } catch (gasStartError) {
+                        console.error("Erro ao iniciar Google Sheets:", gasStartError);
+                        setConnectionState("offline");
+                        showLoading(false);
+                        showToast("Não foi possível iniciar a conexão com a planilha.", "error");
+                    }
                 }
             },
 
