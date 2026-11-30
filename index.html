@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#20262b">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Hub de Gestão Centralizada</title>
@@ -401,6 +401,94 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
 .form-control:focus,.form-select:focus { border-color:#77aa91 !important; box-shadow:0 0 0 .2rem rgba(23,107,80,.12) !important; }
 #page-tarefas,#page-notas,[data-page-target="tarefas"],[data-page-target="notas"] { display:none !important; }
 
+
+/* IDENTIDADE INDUSTRIAL — camada visual adicional; não altera a estrutura dos módulos */
+:root {
+    --ink:#20262b; --ink-2:#39434a; --muted:#707b82; --line:#d5dadd;
+    --surface:#ffffff; --canvas:#edf0f1; --soft:#f5f6f6;
+    --blue:#c58a16; --cyan:#8b969c; --green:#28734e; --amber:#c58a16;
+    --red:#b64035; --orange:#b86e24; --radius:10px;
+    --shadow:0 10px 28px rgba(25,32,36,.09);
+}
+body { background:var(--canvas)!important; color:var(--ink); }
+.app-header { background:rgba(250,251,251,.97); border-bottom:2px solid #c58a16; }
+.brand-symbol { background:linear-gradient(145deg,#c58a16,#8e6518)!important; border-radius:8px!important; box-shadow:none!important; }
+.header-brand .brand-symbol { border:1px solid rgba(0,0,0,.12); }
+.main-nav-wrap { background:#252d32!important; border-bottom:3px solid #c58a16!important; box-shadow:0 4px 15px rgba(0,0,0,.12); }
+.main-nav-btn { border-radius:6px!important; color:#c5cdd1!important; text-transform:uppercase; letter-spacing:.035em; }
+.main-nav-btn:hover { background:#39434a!important; color:#fff!important; }
+.main-nav-btn.active { background:#c58a16!important; color:#20262b!important; }
+.page-kicker { color:#a87512!important; }
+.panel,.stat-card,.note-card,.modal-content { border-radius:9px!important; border-color:#d2d8db!important; box-shadow:0 3px 12px rgba(25,32,36,.055)!important; }
+.panel-header { background:#f7f8f8; }
+.btn-primary { background:#a87512!important; border-color:#a87512!important; color:#fff!important; border-radius:7px!important; }
+.btn-primary:hover,.btn-primary:focus { background:#80580c!important; border-color:#80580c!important; }
+.btn-soft,.btn-icon { border-radius:7px!important; }
+.form-control,.form-select { border-radius:7px!important; border-color:#c8d0d4; }
+.form-control:focus,.form-select:focus { border-color:#c58a16!important; box-shadow:0 0 0 .2rem rgba(197,138,22,.15)!important; }
+.stat-icon { background:#edf0f1!important; color:#58636a!important; border-radius:7px!important; }
+.stat-icon.red { background:#f8e9e7!important; color:#b64035!important; }
+.stat-icon.green { background:#e7f1eb!important; color:#28734e!important; }
+.stat-icon.amber { background:#f8f0df!important; color:#a87512!important; }
+.data-table th { background:#e9edef; color:#59656c; }
+.entity-badge { border-radius:5px; }
+.status-badge { border-radius:5px; }
+#login-screen {
+    background:
+      linear-gradient(135deg,rgba(20,26,30,.97),rgba(43,51,56,.97)),
+      repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.025) 18px 20px)!important;
+    padding:22px;
+}
+.login-shell {
+    width:min(980px,100%); min-height:570px; border:1px solid #566168;
+    border-radius:12px; background:#f7f8f8; box-shadow:0 28px 80px rgba(0,0,0,.42);
+}
+.login-intro {
+    background:
+      linear-gradient(145deg,rgba(27,34,38,.96),rgba(45,54,59,.98)),
+      repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.04) 39px 40px)!important;
+    border-right:4px solid #c58a16;
+}
+.login-intro::after { border-color:rgba(197,138,22,.28); box-shadow:0 0 0 48px rgba(197,138,22,.035),0 0 0 96px rgba(197,138,22,.02); }
+.login-card { background:#f7f8f8; }
+.login-card h2 { color:#20262b; }
+.login-card .lead-copy { color:#69747a; }
+.login-module { border-radius:5px; border-color:rgba(197,138,22,.45); color:#e3c27e; }
+.login-card .brand-symbol { width:44px;height:44px; }
+.login-help { border-top-color:#d5dadd; }
+@media(max-width:767px) {
+    #login-screen { padding:14px; align-items:center; }
+    .login-shell { display:block; width:min(440px,100%); min-height:0; border-radius:10px; }
+    .login-intro { display:flex!important; min-height:148px; padding:22px 24px; border-right:0; border-bottom:4px solid #c58a16; }
+    .login-intro .login-copy h1 { font-size:1.45rem; max-width:none; margin:18px 0 6px; }
+    .login-intro .login-copy p { font-size:.78rem; line-height:1.45; }
+    .login-intro .login-modules { display:none; }
+    .login-card { padding:26px 24px; }
+    .login-card > .d-md-none { display:none!important; }
+    .login-card h2 { font-size:1.45rem; }
+    .login-card .lead-copy { margin-bottom:20px; }
+    .main-nav { padding:8px 0; }
+    .main-nav-btn { padding:10px 12px; font-size:.69rem; }
+    .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stat-value { font-size:1.08rem; }
+    .panel-body { padding:15px; }
+}
+@media(max-width:420px) {
+    .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .stat-card { padding:12px; }
+    .stat-label { font-size:.61rem; }
+    .stat-value { font-size:1rem; }
+}
+
+
+#page-veiculos .progress { background:#e7ebed; border-radius:99px; }
+#page-veiculos .border.rounded-3 { border-color:#d7dde0!important; }
+@media(max-width:767px) {
+  #page-veiculos .page-heading { gap:10px; }
+  #page-veiculos .panel-header { align-items:flex-start; }
+  #page-veiculos .panel-header .btn { white-space:nowrap; }
+  #page-veiculos .input-group { width:100%; }
+}
 </style>
 </head>
 <body>
@@ -412,13 +500,13 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
                     GESTOR FINANCEIRO
                 </div>
                 <div class="login-copy">
-                    <h1>Tudo o que importa, em um só painel.</h1>
-                    <p>Finanças pessoais e empresariais, tarefas e notas rápidas organizadas no mesmo ambiente.</p>
+                    <h1>CONTROLE. PRECISÃO. GESTÃO.</h1>
+                    <p>Uma central operacional para acompanhar compromissos, movimentações e controles em um único ambiente.</p>
                 </div>
                 <div class="login-modules">
-                    <span class="login-module"><i class="bi bi-wallet2 me-1"></i> FINANCEIRO PF/PJ</span>
-                    <span class="login-module"><i class="bi bi-check2-square me-1"></i> TAREFAS</span>
-                    <span class="login-module"><i class="bi bi-journal-text me-1"></i> NOTAS</span>
+                    <span class="login-module"><i class="bi bi-wallet2 me-1"></i> GESTÃO FINANCEIRA</span>
+                    <span class="login-module"><i class="bi bi-check2-square me-1"></i> ROTINAS</span>
+                    <span class="login-module"><i class="bi bi-journal-text me-1"></i> REGISTROS</span>
                 </div>
             </div>
             <div class="login-card">
@@ -426,8 +514,8 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
                     <span class="brand-symbol"><i class="bi bi-grid-1x2-fill"></i></span>
                     <strong class="fw-900">GESTOR FINANCEIRO</strong>
                 </div>
-                <h2>Bem-vindo de volta</h2>
-                <p class="lead-copy">Use o mesmo acesso do seu gestor financeiro atual.</p>
+                <h2>Acesso ao sistema</h2>
+                <p class="lead-copy">Entre com suas credenciais autorizadas para acessar o painel.</p>
                 <form id="login-form">
                     <div class="mb-3">
                         <label for="login-email" class="form-label">E-mail</label>
@@ -439,14 +527,14 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
                     </div>
                     <div id="login-error" class="alert alert-danger py-2 small fw-bold" style="display:none"></div>
                     <button type="submit" id="btn-login-submit" class="btn btn-primary w-100 py-3">
-                        <span class="login-btn-text">ENTRAR NO PAINEL</span>
+                        <span class="login-btn-text">ACESSAR SISTEMA</span>
                     </button>
                 </form>
                 <button type="button" id="btn-demo" class="btn btn-soft w-100 mt-2 py-2">
-                    <i class="bi bi-eye me-1"></i> TESTAR PROTÓTIPO LOCAL
+                    <i class="bi bi-eye me-1"></i> ABRIR MODO DE TESTE
                 </button>
                 <div class="login-help">
-                    <i class="bi bi-shield-check me-1"></i> O modo local serve para avaliar o novo painel sem alterar os dados que já estão na nuvem.
+                    <i class="bi bi-shield-check me-1"></i> Modo de teste isolado: os dados ficam neste navegador e não alteram o banco conectado.
                 </div>
             </div>
         </div>
@@ -488,6 +576,7 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
             <div class="container main-nav">
                 <button class="main-nav-btn active" data-page-target="dashboard"><i class="bi bi-grid"></i> VISÃO GERAL</button>
                 <button class="main-nav-btn" data-page-target="financeiro"><i class="bi bi-wallet2"></i> FINANCEIRO <span id="nav-overdue-count" class="nav-count" style="display:none">0</span></button>
+                <button class="main-nav-btn" data-page-target="veiculos"><i class="bi bi-car-front"></i> VEÍCULOS</button>
                 
                 
                 <button class="main-nav-btn" data-page-target="ajustes"><i class="bi bi-sliders"></i> AJUSTES</button>
@@ -681,6 +770,44 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
                         <div class="panel-header"><div><h2 class="panel-title">MOVIMENTOS DO PERÍODO</h2><p id="report-caption" class="panel-subtitle"></p></div></div>
                         <div class="table-responsive"><table class="data-table"><thead><tr><th>Data</th><th>Descrição</th><th>Entidade</th><th>Valor</th><th>Responsável</th><th>Status</th><th class="text-end">Ações</th></tr></thead><tbody id="report-table-body"></tbody></table></div>
                     </div>
+                </div>
+            </section>
+
+
+            <!-- VEÍCULOS E FINANCIAMENTOS: módulo adicional, integrado aos lançamentos existentes -->
+            <section class="app-page" id="page-veiculos">
+                <div class="page-heading">
+                    <div><div class="page-kicker">CONTROLE DE ATIVOS</div><h1>Veículos e financiamentos.</h1><p>Controle parcelas, situação do financiamento e saldo estimado para quitação. As parcelas geradas também aparecem no financeiro.</p></div>
+                </div>
+                <div class="panel mb-3">
+                    <div class="panel-header"><div><h2 class="panel-title">CADASTRAR VEÍCULO / FINANCIAMENTO</h2><p class="panel-subtitle">O cadastro gera os lançamentos financeiros vinculados, uma única vez.</p></div></div>
+                    <div class="panel-body">
+                        <form id="form-novo-veiculo">
+                            <div class="row g-3">
+                                <div class="col-md-4"><label class="form-label" for="vehicle-name">Veículo / identificação</label><input id="vehicle-name" class="form-control" placeholder="Ex.: HB20 1.6" required></div>
+                                <div class="col-md-2"><label class="form-label" for="vehicle-plate">Placa</label><input id="vehicle-plate" class="form-control" placeholder="ABC1D23"></div>
+                                <div class="col-md-3"><label class="form-label" for="vehicle-lender">Financeira / instituição</label><input id="vehicle-lender" class="form-control" placeholder="Banco ou financeira"></div>
+                                <div class="col-md-3"><label class="form-label" for="vehicle-financed">Valor financiado</label><input id="vehicle-financed" class="form-control currency-input" inputmode="decimal" placeholder="0,00"></div>
+                                <div class="col-6 col-md-2"><label class="form-label" for="vehicle-count">Total de parcelas</label><input id="vehicle-count" type="number" min="1" max="240" value="1" class="form-control" required></div>
+                                <div class="col-6 col-md-2"><label class="form-label" for="vehicle-installment">Valor da parcela</label><input id="vehicle-installment" class="form-control currency-input" inputmode="decimal" placeholder="0,00" required></div>
+                                <div class="col-6 col-md-3"><label class="form-label" for="vehicle-first-due">Primeiro vencimento</label><input id="vehicle-first-due" type="date" class="form-control" required></div>
+                                <div class="col-6 col-md-2"><label class="form-label" for="vehicle-payer">Responsável</label><select id="vehicle-payer" class="form-select" required></select></div>
+                                <div class="col-md-3"><label class="form-label" for="vehicle-entity">Entidade / classificação</label><select id="vehicle-entity" class="form-select" required></select></div>
+                                <div class="col-12"><label class="form-label" for="vehicle-notes">Observações</label><input id="vehicle-notes" class="form-control" placeholder="Contrato, observações ou referência"></div>
+                            </div>
+                            <div class="d-flex justify-content-end mt-3"><button class="btn btn-primary px-4 py-2" type="submit"><i class="bi bi-plus-circle me-1"></i> CADASTRAR E GERAR PARCELAS</button></div>
+                        </form>
+                    </div>
+                </div>
+                <div class="stat-grid" id="vehicle-summary-grid">
+                    <div class="stat-card"><div class="stat-label">Veículos cadastrados</div><h2 class="stat-value" id="vehicle-total-count">0</h2></div>
+                    <div class="stat-card"><div class="stat-label">Parcelas em aberto</div><h2 class="stat-value" id="vehicle-open-count">0</h2></div>
+                    <div class="stat-card"><div class="stat-label">Parcelas vencidas</div><h2 class="stat-value" id="vehicle-overdue-count">0</h2></div>
+                    <div class="stat-card"><div class="stat-label">Saldo em aberto</div><h2 class="stat-value" id="vehicle-open-total">R$ 0,00</h2></div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><div><h2 class="panel-title">FROTA E FINANCIAMENTOS</h2><p class="panel-subtitle">A situação é calculada a partir dos mesmos lançamentos financeiros.</p></div><button class="btn btn-soft btn-sm" type="button" data-go-page="financeiro">ABRIR FINANCEIRO</button></div>
+                    <div id="vehicle-list" class="panel-body"></div>
                 </div>
             </section>
 
@@ -984,6 +1111,7 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
 
         const DEFAULT_DATA = {
             lancamentos: {},
+            veiculos: {},
             tarefas: {},
             notas: {},
             listas: DEFAULT_LISTS,
@@ -1169,6 +1297,7 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
             const entities = normalizeEntities(config.entidades);
             return {
                 lancamentos: recordsWithIds(raw.lancamentos),
+                veiculos: recordsWithIds(raw.veiculos),
                 tarefas: recordsWithIds(raw.tarefas),
                 notas: recordsWithIds(raw.notas),
                 listas: listsAreManaged && hasStoredLists ? normalizedLists : { ...structuredCloneSafe(DEFAULT_LISTS), ...normalizedLists },
@@ -1540,6 +1669,7 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
             renderSettings();
             updateNavigationCounts();
             renderFinanceDataQuality();
+            renderVehicles();
         }
 
         function populateSelects() {
@@ -1551,6 +1681,8 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
             const categories = dbLocal.config.categorias.map(value => ({ value, label: value }));
             ["form-categoria", "edit-finance-category"].forEach(id => fillSelect(id, categories));
             const payers = dbLocal.config.nomes.map(value => ({ value, label: value }));
+            ["vehicle-payer"].forEach(id => fillSelect(id, payers));
+            ["vehicle-entity"].forEach(id => fillSelect(id, entities));
             ["form-pagante", "edit-finance-payer", "report-payer"].forEach(id => fillSelect(id, payers));
             const statuses = dbLocal.config.status.map(value => ({ value, label: value }));
             ["form-status", "edit-finance-status"].forEach(id => fillSelect(id, statuses));
@@ -1692,6 +1824,7 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
                 event.target.reset();
                 document.getElementById("form-qtd-parcelas").value = "1";
                 document.getElementById("form-vencimento").value = todayString();
+            document.getElementById("vehicle-first-due").value = todayString();
                 renderSplitOptions("form-dividir-com", dbLocal.config.nomes);
                 closeFinanceForm();
                 showToast(installments > 1 ? `${installments} parcelas cadastradas.` : "Lançamento cadastrado.");
@@ -1937,6 +2070,136 @@ body { background:#f4f7f5 !important; color:var(--gf-ink); }
             setText("statement-total", formatCurrency(total));
             modalStatement.show();
         }
+
+
+        /* VEÍCULOS E FINANCIAMENTOS — usa lançamentos existentes como fonte única das parcelas */
+        document.getElementById("form-novo-veiculo").addEventListener("submit", async event => {
+            event.preventDefault();
+            const nome = document.getElementById("vehicle-name").value.trim().toUpperCase();
+            const quantidade = Math.max(1, Math.min(240, Number.parseInt(document.getElementById("vehicle-count").value, 10) || 1));
+            const valorParcela = parseCurrency(document.getElementById("vehicle-installment").value);
+            const valorFinanciado = parseCurrency(document.getElementById("vehicle-financed").value);
+            const primeiroVencimento = document.getElementById("vehicle-first-due").value;
+            const responsavel = document.getElementById("vehicle-payer").value;
+            const entidadeId = document.getElementById("vehicle-entity").value;
+            if (!nome || !primeiroVencimento || !responsavel || !entidadeId || valorParcela <= 0) {
+                return showToast("Confira os campos obrigatórios e o valor da parcela.", "error");
+            }
+            const jaExiste = Object.values(dbLocal.veiculos || {}).some(v =>
+                normalizeText(v.nome) === normalizeText(nome) &&
+                normalizeText(v.placa || "") === normalizeText(document.getElementById("vehicle-plate").value.trim())
+            );
+            if (jaExiste) return showToast("Já existe um veículo com essa identificação e placa.", "info");
+
+            const veiculoId = createId("veiculo");
+            const grupoId = createId("grupo_veiculo");
+            const categoria = dbLocal.config.categorias.find(c => normalizeText(c) === "veículos" || normalizeText(c) === "veiculos") || dbLocal.config.categorias[0] || "VEÍCULOS";
+            const vehicle = {
+                id: veiculoId, nome,
+                placa: document.getElementById("vehicle-plate").value.trim().toUpperCase(),
+                instituicao: document.getElementById("vehicle-lender").value.trim().toUpperCase(),
+                valorFinanciado, quantidade, valorParcela, primeiroVencimento,
+                responsavel, entidadeId, grupoId,
+                observacoes: document.getElementById("vehicle-notes").value.trim(),
+                criadoEm: new Date().toISOString()
+            };
+            showLoading(true, "Cadastrando veículo e parcelas...");
+            try {
+                await DataService.create("veiculos", vehicle);
+                for (let index = 0; index < quantidade; index++) {
+                    await DataService.create("lancamentos", {
+                        groupId, veiculoId,
+                        desc: `FINANCIAMENTO ${nome}${vehicle.placa ? " - " + vehicle.placa : ""} (${index + 1}/${quantidade})`,
+                        vencimento: addMonthsClamped(primeiroVencimento, index),
+                        valor: valorParcela, categoria, pagante: responsavel,
+                        status: dbLocal.config.statusPendente,
+                        entidadeId, natureza: "despesa",
+                        observacoes: `Parcela ${index + 1}/${quantidade} • vinculada ao cadastro do veículo ${nome}`,
+                        divisao: [responsavel],
+                        criadoEm: new Date().toISOString()
+                    });
+                }
+                event.target.reset();
+                document.getElementById("vehicle-count").value = "1";
+                document.getElementById("vehicle-first-due").value = todayString();
+                showToast(`${quantidade} parcela(s) vinculada(s) ao veículo. Confira também no Financeiro.`);
+                renderVehicles();
+            } catch (error) {
+                console.error(error);
+                showToast("O veículo foi iniciado, mas houve falha ao gerar todas as parcelas. Confira os lançamentos antes de tentar novamente para evitar duplicidade.", "error");
+            } finally { showLoading(false); }
+        });
+
+        function vehicleInstallments(vehicle) {
+            return Object.values(dbLocal.lancamentos || {}).filter(item =>
+                item.veiculoId === vehicle.id || (vehicle.grupoId && item.groupId === vehicle.grupoId)
+            );
+        }
+
+        function renderVehicles() {
+            const list = document.getElementById("vehicle-list");
+            if (!list) return;
+            const vehicles = Object.values(dbLocal.veiculos || {});
+            let openCount = 0, overdueCount = 0, openTotal = 0;
+            const cards = vehicles.map(vehicle => {
+                const installments = vehicleInstallments(vehicle).sort((a,b) => String(a.vencimento).localeCompare(String(b.vencimento)));
+                const paid = installments.filter(item => getFinanceStatus(item).semantic === "PAGO");
+                const open = installments.filter(item => getFinanceStatus(item).semantic !== "PAGO");
+                const overdue = open.filter(item => getFinanceStatus(item).semantic === "VENCIDO");
+                const pendingValue = open.reduce((sum,item) => sum + financeValue(item),0);
+                openCount += open.length; overdueCount += overdue.length; openTotal += pendingValue;
+                const progress = installments.length ? Math.round((paid.length / installments.length) * 100) : 0;
+                const saldoQuitacao = Number(vehicle.saldoQuitacao ?? pendingValue);
+                return `<div class="border rounded-3 p-3 mb-3 bg-white">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                        <div class="min-w-0"><div class="fw-900">${escapeHTML(vehicle.nome || "VEÍCULO")}</div>
+                        <div class="small text-muted">${escapeHTML(vehicle.placa || "Sem placa")} ${vehicle.instituicao ? " • " + escapeHTML(vehicle.instituicao) : ""}</div></div>
+                        <span class="meta-badge">${paid.length}/${installments.length} PAGAS</span>
+                    </div>
+                    <div class="progress my-3" style="height:8px"><div class="progress-bar" role="progressbar" style="width:${progress}%;background:#a87512" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"></div></div>
+                    <div class="row g-2 small">
+                        <div class="col-6 col-md-3"><span class="text-muted d-block">Valor da parcela</span><strong>${formatCurrency(Number(vehicle.valorParcela || 0))}</strong></div>
+                        <div class="col-6 col-md-3"><span class="text-muted d-block">Em aberto</span><strong>${formatCurrency(pendingValue)}</strong></div>
+                        <div class="col-6 col-md-3"><span class="text-muted d-block">Vencidas</span><strong class="${overdue.length ? "text-danger" : ""}">${overdue.length}</strong></div>
+                        <div class="col-6 col-md-3"><span class="text-muted d-block">Responsável</span><strong>${escapeHTML(vehicle.responsavel || "—")}</strong></div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mt-3 pt-3 border-top">
+                        <div><label class="form-label mb-1" for="vehicle-payoff-${escapeHTML(vehicle.id)}">Saldo para quitação (informado)</label>
+                        <div class="input-group input-group-sm" style="max-width:220px"><input id="vehicle-payoff-${escapeHTML(vehicle.id)}" class="form-control" inputmode="decimal" value="${Number(saldoQuitacao).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2})}"><button class="btn btn-soft" type="button" onclick="window.saveVehiclePayoff('${escapeHTML(vehicle.id)}')">SALVAR</button></div>
+                        <small class="text-muted">Saldo estimado em lançamentos: ${formatCurrency(pendingValue)}</small></div>
+                        <button class="btn btn-soft btn-sm" type="button" onclick="window.openVehicleFinance('${escapeHTML(vehicle.id)}')"><i class="bi bi-list-check me-1"></i> VER PARCELAS NO FINANCEIRO</button>
+                    </div>
+                    ${vehicle.observacoes ? `<div class="small text-muted mt-2">${escapeHTML(vehicle.observacoes)}</div>` : ""}
+                </div>`;
+            }).join("");
+            setText("vehicle-total-count", vehicles.length);
+            setText("vehicle-open-count", openCount);
+            setText("vehicle-overdue-count", overdueCount);
+            setText("vehicle-open-total", formatCurrency(openTotal));
+            list.innerHTML = cards || emptyPanel("car-front", "Nenhum veículo cadastrado", "Cadastre um veículo ou financiamento acima. Os lançamentos originais não serão alterados.");
+        }
+
+        window.saveVehiclePayoff = async id => {
+            const vehicle = dbLocal.veiculos[id];
+            const input = document.getElementById(`vehicle-payoff-${id}`);
+            if (!vehicle || !input) return;
+            const value = parseCurrency(input.value);
+            if (value < 0) return showToast("Informe um saldo válido.", "error");
+            try {
+                await DataService.update("veiculos", id, { saldoQuitacao: value, saldoQuitacaoAtualizadoEm: new Date().toISOString() });
+                showToast("Saldo para quitação atualizado.");
+            } catch (error) { console.error(error); showToast("Não foi possível atualizar o saldo.", "error"); }
+        };
+
+        window.openVehicleFinance = id => {
+            const vehicle = dbLocal.veiculos[id];
+            if (!vehicle) return;
+            financeFilters.entity = "all"; financeFilters.status = "all"; financeFilters.period = "all"; financeFilters.date = "";
+            financeFilters.search = vehicle.nome || "";
+            setValue("filter-finance-entity", "all"); setValue("filter-finance-status", "all");
+            setValue("filter-finance-period", "all"); setValue("filter-finance-search", financeFilters.search);
+            activatePage("financeiro"); renderFinance();
+        };
 
         /* TAREFAS */
         document.querySelectorAll("[data-task-view]").forEach(button => button.addEventListener("click", () => {
