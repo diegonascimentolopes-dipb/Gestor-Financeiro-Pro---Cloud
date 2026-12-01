@@ -552,8 +552,8 @@ body { background:var(--canvas)!important; color:var(--ink); }
                     GESTOR FINANCEIRO
                 </div>
                 <div class="login-copy">
-                    <h1>CONTROLE. PRECISÃO. GESTÃO.</h1>
-                    <p>Uma central operacional para acompanhar compromissos, movimentações e controles em um único ambiente.</p>
+                    <h1>GESTOR FINANCEIRO</h1>
+                    <p></p>
                 </div>
                 <div class="login-modules">
                     <span class="login-module"><i class="bi bi-wallet2 me-1"></i> GESTÃO FINANCEIRA</span>
@@ -582,12 +582,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         <span class="login-btn-text">ACESSAR SISTEMA</span>
                     </button>
                 </form>
-                <button type="button" id="btn-demo" class="btn btn-soft w-100 mt-2 py-2">
-                    <i class="bi bi-eye me-1"></i> ABRIR MODO DE TESTE
-                </button>
-                <div class="login-help">
-                    <i class="bi bi-shield-check me-1"></i> Modo de teste isolado: os dados ficam neste navegador e não alteram o banco conectado.
-                </div>
+
             </div>
         </div>
     </section>
@@ -606,7 +601,6 @@ body { background:var(--canvas)!important; color:var(--ink); }
                     <span class="brand-symbol"><i class="bi bi-grid-1x2-fill"></i></span>
                     <div class="min-w-0">
                         <h1 class="header-title">GESTOR FINANCEIRO</h1>
-                        <p class="header-subtitle">Central de controle pessoal e empresarial</p>
                     </div>
                 </div>
                 <div class="d-flex align-items-center gap-2">
@@ -614,9 +608,6 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         <span class="connection-dot"></span><span id="connection-text">CLOUD ATIVO</span>
                     </span>
                     <span id="header-date" class="header-date small text-muted-2 fw-bold"></span>
-                    <button class="btn btn-soft btn-sm" id="btn-backup-header" title="Exportar backup">
-                        <i class="bi bi-download"></i><span class="header-backup-label ms-1">BACKUP</span>
-                    </button>
                     <button class="btn btn-outline-danger btn-sm" id="btn-logout" title="Sair">
                         <i class="bi bi-box-arrow-right"></i>
                     </button>
@@ -645,31 +636,40 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         <p id="dashboard-summary">Acompanhe suas receitas, despesas e compromissos financeiros.</p>
                     </div>
                     <div class="d-flex gap-2">
-                        <button class="btn btn-soft" data-go-page="tarefas"><i class="bi bi-plus-lg me-1"></i> TAREFA</button>
                         <button class="btn btn-primary" data-go-page="financeiro" data-open-finance-form="1"><i class="bi bi-plus-lg me-1"></i> LANÇAMENTO</button>
                     </div>
                 </div>
 
                 <div class="stat-grid">
-                    <div class="stat-card">
+                    <div class="stat-card dashboard-filter-card" role="button" tabindex="0" data-dashboard-filter="today" title="Ver contas que vencem hoje">
                         <div class="stat-card-top"><span class="stat-label">A vencer hoje</span><span class="stat-icon amber"><i class="bi bi-calendar2-day"></i></span></div>
                         <h2 class="stat-value" id="stat-due-today">R$ 0,00</h2>
                         <div class="stat-foot" id="stat-due-today-foot">Nenhuma conta para hoje</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card dashboard-filter-card" role="button" tabindex="0" data-dashboard-filter="pending" title="Ver contas pendentes">
                         <div class="stat-card-top"><span class="stat-label">Total pendente</span><span class="stat-icon"><i class="bi bi-hourglass-split"></i></span></div>
                         <h2 class="stat-value" id="stat-pending-total">R$ 0,00</h2>
                         <div class="stat-foot" id="stat-pending-foot">0 lançamentos em aberto</div>
                     </div>
-                    <div class="stat-card">
+                    <div class="stat-card dashboard-filter-card" role="button" tabindex="0" data-dashboard-filter="overdue" title="Ver contas vencidas">
                         <div class="stat-card-top"><span class="stat-label">Contas vencidas</span><span class="stat-icon red"><i class="bi bi-exclamation-triangle"></i></span></div>
                         <h2 class="stat-value" id="stat-overdue-count">0</h2>
                         <div class="stat-foot" id="stat-overdue-foot">Tudo em dia</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-card-top"><span class="stat-label">Tarefas abertas</span><span class="stat-icon green"><i class="bi bi-check2-square"></i></span></div>
-                        <h2 class="stat-value" id="stat-open-tasks">0</h2>
-                        <div class="stat-foot" id="stat-open-tasks-foot">Nenhuma tarefa atrasada</div>
+                        <div class="stat-card-top"><span class="stat-label">Previsão deste mês</span><span class="stat-icon green"><i class="bi bi-calendar-month"></i></span></div>
+                        <h2 class="stat-value" id="stat-current-month">R$ 0,00</h2>
+                        <div class="stat-foot">Despesas previstas no mês atual</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-top"><span class="stat-label">Previsão próximo mês</span><span class="stat-icon"><i class="bi bi-calendar2-week"></i></span></div>
+                        <h2 class="stat-value" id="stat-next-month">R$ 0,00</h2>
+                        <div class="stat-foot">Despesas previstas no mês seguinte</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-top"><span class="stat-label">Receitas do mês</span><span class="stat-icon green"><i class="bi bi-graph-up-arrow"></i></span></div>
+                        <h2 class="stat-value" id="stat-current-revenue">R$ 0,00</h2>
+                        <div class="stat-foot">Receitas cadastradas no mês atual</div>
                     </div>
                 </div>
 
@@ -720,18 +720,20 @@ body { background:var(--canvas)!important; color:var(--ink); }
                                 <div class="col-md-6"><label class="form-label" for="form-desc">Descrição</label><input id="form-desc" class="form-control" placeholder="Ex.: Conta de energia" required></div>
                                 <div class="col-6 col-md-3"><label class="form-label" for="form-vencimento">Vencimento</label><input type="date" id="form-vencimento" class="form-control" required></div>
                                 <div class="col-6 col-md-3"><label class="form-label" for="form-valor">Valor por parcela</label><input id="form-valor" class="form-control currency-input" inputmode="decimal" placeholder="0,00" required></div>
-                                <div class="col-6 col-md-2"><label class="form-label" id="form-count-label" for="form-qtd-parcelas">Parcelas</label><input type="number" id="form-qtd-parcelas" class="form-control" value="1" min="1" max="120"></div>
+                                <div class="col-6 col-md-2" id="form-count-wrap"><label class="form-label" id="form-count-label" for="form-qtd-parcelas">Parcelas</label><input type="number" id="form-qtd-parcelas" class="form-control" value="1" min="1" max="120"></div>
                                 <div class="col-12 col-md-4 d-flex align-items-end">
                                     <div class="form-check form-switch border rounded-3 px-3 py-2 w-100">
                                         <input class="form-check-input ms-0 me-2" type="checkbox" role="switch" id="form-recorrente">
-                                        <label class="form-check-label small fw-bold" for="form-recorrente">DESPESA RECORRENTE MENSAL</label>
-                                        <div class="small text-muted mt-1" id="form-recorrente-help">Gera os próximos meses automaticamente no cadastro (até 120 ocorrências).</div>
+                                        <label class="form-check-label small fw-bold" for="form-recorrente">REPETIR MENSALMENTE</label>
+                                        <div class="small text-muted mt-1" id="form-recorrente-help">Marque para programar a despesa mensalmente, sem informar a quantidade de meses.</div>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-4"><label class="form-label" for="form-categoria">Categoria</label><select id="form-categoria" class="form-select" required></select></div>
-                                <div class="col-6 col-md-4"><label class="form-label" for="form-pagante">Responsável / pagante</label><select id="form-pagante" class="form-select" required></select></div>
+                                <div class="col-6 col-md-4"><label class="form-label" for="form-pagante">Responsável / pagante</label><select id="form-pagante" class="form-select" required></select><input id="form-pagante-outro" class="form-control mt-2" placeholder="Informe outro responsável" style="display:none"></div>
                                 <div class="col-6 col-md-3"><label class="form-label" for="form-status">Status</label><select id="form-status" class="form-select" required></select></div>
                                 <div class="col-md-5"><label class="form-label" for="form-observacoes">Observação</label><input id="form-observacoes" class="form-control" placeholder="Opcional"></div>
+                                <div class="col-md-4"><label class="form-label" for="form-veiculo-vinculo">Vincular ao veículo (opcional)</label><select id="form-veiculo-vinculo" class="form-select"><option value="">SEM VÍNCULO</option></select></div>
+                                <div class="col-md-4" id="form-veiculo-tipo-wrap" style="display:none"><label class="form-label" for="form-veiculo-tipo">Tipo de despesa do veículo</label><select id="form-veiculo-tipo" class="form-select"><option value="">Selecione</option><option>IMPOSTOS</option><option>MULTAS</option><option>DOCUMENTAÇÃO</option><option>COMBUSTÍVEL</option><option>MANUTENÇÃO</option><option>OUTROS</option></select></div>
                                 <div class="col-12">
                                     <details>
                                         <summary class="small fw-800 text-muted-2" style="cursor:pointer">RATEAR ESTE LANÇAMENTO ENTRE PARTICIPANTES (DESPESA OU RECEITA)</summary>
@@ -821,6 +823,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                                 <div class="col-md-2"><label class="form-label" for="vehicle-plate">Placa</label><input id="vehicle-plate" class="form-control" placeholder="ABC1D23"></div>
                                 <div class="col-md-3"><label class="form-label" for="vehicle-lender">Financeira / instituição</label><input id="vehicle-lender" class="form-control" placeholder="Banco ou financeira"></div>
                                 <div class="col-md-3"><label class="form-label" for="vehicle-financed">Valor financiado</label><input id="vehicle-financed" class="form-control currency-input" inputmode="decimal" placeholder="0,00"></div>
+                                <div class="col-6 col-md-3 d-flex align-items-end"><div class="form-check form-switch border rounded-3 px-3 py-2 w-100"><input class="form-check-input ms-0 me-2" type="checkbox" id="vehicle-paid"><label class="form-check-label small fw-bold" for="vehicle-paid">VEÍCULO QUITADO</label></div></div>
                                 <div class="col-6 col-md-2"><label class="form-label" for="vehicle-count">Total de parcelas</label><input id="vehicle-count" type="number" min="1" max="240" value="1" class="form-control" required></div>
                                 <div class="col-6 col-md-2"><label class="form-label" for="vehicle-installment">Valor da parcela</label><input id="vehicle-installment" class="form-control currency-input" inputmode="decimal" placeholder="0,00" required></div>
                                 <div class="col-6 col-md-3"><label class="form-label" for="vehicle-first-due">Primeiro vencimento</label><input id="vehicle-first-due" type="date" class="form-control" required></div>
@@ -992,21 +995,6 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 </div>
 
                 <div class="row g-3">
-                    <div class="col-lg-6">
-                        <div class="panel h-100">
-                            <div class="panel-header"><div><h2 class="panel-title">BANCO DE DADOS</h2><p class="panel-subtitle">Camada preparada para a migração</p></div></div>
-                            <div class="panel-body">
-                                <div class="integration-state mb-3">
-                                    <i class="bi bi-database-check"></i>
-                                    <div><strong id="settings-provider-title" class="d-block small">FIREBASE ATUAL</strong><span id="settings-provider-copy" class="text-muted-2" style="font-size:.7rem">Mantém os lançamentos existentes funcionando.</span></div>
-                                </div>
-                                <p class="small text-muted-2 mb-2">Abas planejadas para o Google Sheets:</p>
-                                <div class="sheet-map">
-                                    <div class="sheet-chip">USUARIOS</div><div class="sheet-chip">LANCAMENTOS</div><div class="sheet-chip">TAREFAS</div><div class="sheet-chip">LISTAS</div><div class="sheet-chip">NOTAS</div><div class="sheet-chip">CONFIGURACOES</div>
-                                </div>
-                                <div class="alert alert-info small mt-3 mb-0"><i class="bi bi-info-circle me-1"></i> A troca para o Apps Script será feita no serviço de dados, sem redesenhar as telas.</div>
-                            </div>
-                        </div>
                     </div>
                     <div class="col-lg-6">
                         <div class="panel h-100">
@@ -1038,12 +1026,16 @@ body { background:var(--canvas)!important; color:var(--ink); }
                             <div class="col-md-5"><label class="form-label" for="edit-finance-desc">Descrição</label><input id="edit-finance-desc" class="form-control" required></div>
                             <div class="col-md-3"><label class="form-label" for="edit-finance-date">Vencimento</label><input type="date" id="edit-finance-date" class="form-control" required></div>
                             <div class="col-md-3"><label class="form-label" for="edit-finance-value">Valor</label><input id="edit-finance-value" class="form-control currency-input" required></div>
+                            <div class="col-md-2"><label class="form-label" for="edit-finance-installment-number">Nº da parcela</label><input id="edit-finance-installment-number" type="number" min="1" max="120" class="form-control" placeholder="—"></div>
+                            <div class="col-md-3 d-flex align-items-end"><div class="form-check form-switch border rounded-3 px-3 py-2 w-100"><input class="form-check-input ms-0 me-2" type="checkbox" id="edit-finance-recurring"><label class="form-check-label small fw-bold" for="edit-finance-recurring">Recorrência mensal</label></div></div>
                             <div class="col-md-3"><label class="form-label" for="edit-finance-category">Categoria</label><select id="edit-finance-category" class="form-select" required></select></div>
                             <div class="col-md-3"><label class="form-label" for="edit-finance-status">Status</label><select id="edit-finance-status" class="form-select" required></select></div>
                             <div class="col-md-5"><label class="form-label" for="edit-finance-payer">Responsável</label><select id="edit-finance-payer" class="form-select" required></select></div>
                             <div class="col-md-7"><label class="form-label" for="edit-finance-notes">Observação</label><input id="edit-finance-notes" class="form-control"></div>
+                            <div class="col-md-4"><label class="form-label" for="edit-finance-vehicle">Vincular ao veículo</label><select id="edit-finance-vehicle" class="form-select"><option value="">SEM VÍNCULO</option></select></div>
+                            <div class="col-md-4"><label class="form-label" for="edit-finance-vehicle-type">Tipo de despesa</label><select id="edit-finance-vehicle-type" class="form-select"><option value="">Selecione</option><option>IMPOSTOS</option><option>MULTAS</option><option>DOCUMENTAÇÃO</option><option>COMBUSTÍVEL</option><option>MANUTENÇÃO</option><option>OUTROS</option></select></div>
                             <div class="col-12"><label class="form-label">Divisão</label><div id="edit-finance-split"></div></div>
-                            <div class="col-12" id="edit-group-box" style="display:none"><div class="form-check p-3 border rounded-3 bg-light"><input class="form-check-input ms-0 me-2" type="checkbox" id="edit-finance-group"><label class="form-check-label small fw-bold" for="edit-finance-group">Aplicar esta alteração da parcela atual em diante (ex.: 25ª e próximas)</label></div></div>
+                            <div class="col-12" id="edit-group-box" style="display:none"><div class="form-check p-3 border rounded-3 bg-light"><input class="form-check-input ms-0 me-2" type="checkbox" id="edit-finance-group"><label class="form-check-label small fw-bold" for="edit-finance-group">APLICAR ALTERAÇÃO A PARTIR DESTA PARCELA</label></div></div>
                         </div>
                     </div>
                     <div class="modal-footer"><button type="button" class="btn btn-soft" data-bs-dismiss="modal">CANCELAR</button><button type="submit" class="btn btn-primary px-4">SALVAR ALTERAÇÕES</button></div>
@@ -1119,7 +1111,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="statement-header" id="statement-header"></div>
-                <div class="modal-body"><div class="table-responsive" id="statement-table"></div><div class="d-flex align-items-center justify-content-between gap-3 mt-3 p-3 border rounded-3"><strong class="small">TOTAL</strong><h2 id="statement-total" class="m-0 fw-900">R$ 0,00</h2></div></div>
+                <div class="modal-body"><div id="statement-capture" class="statement-capture"><div class="table-responsive" id="statement-table"></div><div class="d-flex align-items-center justify-content-between gap-3 mt-3 p-3 border rounded-3"><strong class="small">TOTAL</strong><h2 id="statement-total" class="m-0 fw-900">R$ 0,00</h2></div></div><div class="d-flex justify-content-end px-3 pb-3"><button class="btn btn-primary" id="btn-statement-jpg"><i class="bi bi-image me-1"></i> BAIXAR EXTRATO EM JPG</button></div>
             </div>
         </div>
     </div>
@@ -1127,6 +1119,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
     <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
@@ -1191,7 +1184,6 @@ body { background:var(--canvas)!important; color:var(--ink); }
         };
 
         let runtimeProvider = APP_CONFIG.dataProvider;
-        let demoActive = false;
         let gasTimer = null;
         let localRawData = null;
         let dbLocal = normalizeData(DEFAULT_DATA);
@@ -1490,17 +1482,8 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 setLoginBusy(false);
             }
         });
-
-        document.getElementById("btn-demo").addEventListener("click", async () => {
-            demoActive = true;
-            runtimeProvider = "local";
-            showApp();
-            await DataService.start();
-            showToast("Modo local ativado. Os dados atuais não serão alterados.", "info");
-        });
-
-        onAuthStateChanged(firebaseAuth, async user => {
-            if (demoActive || runtimeProvider !== "firebase") return;
+onAuthStateChanged(firebaseAuth, async user => {
+            if (runtimeProvider !== "firebase") return;
             if (user) {
                 showApp();
                 await DataService.start();
@@ -1665,7 +1648,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
         }
 
         function entityOptions(includeAll = false, includeEmpty = false) {
-            const options = dbLocal.config.entidades.map(entity => ({ value: entity.id, label: `${entity.nome} (${entity.tipo})` }));
+            const options = (dbLocal.config.entidades || []).filter(entity => !entity.oculto).map(entity => ({ value: entity.id, label: `${entity.nome} (${entity.tipo})` }));
             if (includeAll) options.unshift({ value: "all", label: "TODAS AS ENTIDADES" });
             if (includeEmpty) options.unshift({ value: "", label: "SEM VÍNCULO" });
             return options;
@@ -1756,10 +1739,15 @@ body { background:var(--canvas)!important; color:var(--ink); }
 
             const categories = dbLocal.config.categorias.map(value => ({ value, label: value }));
             ["form-categoria", "edit-finance-category"].forEach(id => fillSelect(id, categories));
-            const payers = dbLocal.config.nomes.map(value => ({ value, label: value }));
+            const payers = dbLocal.config.nomes.filter(value => !(dbLocal.config.nomesOcultos || []).includes(value)).map(value => ({ value, label: value }));
+            const newEntryPayers = [...payers, { value: "__OUTROS__", label: "OUTROS..." }];
             ["vehicle-payer"].forEach(id => fillSelect(id, payers));
             ["vehicle-entity"].forEach(id => fillSelect(id, entities));
-            ["form-pagante", "edit-finance-payer", "report-payer"].forEach(id => fillSelect(id, payers));
+            const vehicleOptions = Object.values(dbLocal.veiculos || {}).map(v => ({ value: v.id, label: `${v.nome}${v.placa ? " • " + v.placa : ""}` }));
+            fillSelect("form-veiculo-vinculo", vehicleOptions, "SEM VÍNCULO");
+            fillSelect("edit-finance-vehicle", vehicleOptions, "SEM VÍNCULO");
+            fillSelect("form-pagante", newEntryPayers);
+            ["edit-finance-payer", "report-payer"].forEach(id => fillSelect(id, payers));
             const statuses = dbLocal.config.status.map(value => ({ value, label: value }));
             ["form-status", "edit-finance-status"].forEach(id => fillSelect(id, statuses));
             const lists = listOptions();
@@ -1771,7 +1759,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
             document.getElementById("note-entity-filter").value = noteFilters.entity;
             document.getElementById("report-entity").value ||= "all";
             document.getElementById("form-entidade").value ||= dbLocal.config.entidades[0]?.id || "";
-            document.getElementById("form-pagante").value ||= dbLocal.config.nomes[0] || "";
+            document.getElementById("form-pagante").value ||= formPayers[0]?.value || "";
             document.getElementById("form-status").value ||= dbLocal.config.status.includes(dbLocal.config.statusPendente) ? dbLocal.config.statusPendente : (dbLocal.config.status[0] || "");
             document.getElementById("task-list").value ||= getDefaultTaskListId();
             renderSplitOptions("form-dividir-com", dbLocal.config.nomes);
@@ -1779,6 +1767,28 @@ body { background:var(--canvas)!important; color:var(--ink); }
         }
 
         /* DASHBOARD */
+        document.addEventListener("keydown", event => {
+            if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-dashboard-filter]")) {
+                event.preventDefault();
+                event.target.click();
+            }
+        });
+        document.addEventListener("click", event => {
+            const card = event.target.closest("[data-dashboard-filter]");
+            if (!card) return;
+            const kind = card.dataset.dashboardFilter;
+            financeFilters.entity = "all";
+            financeFilters.status = "all";
+            financeFilters.period = "all";
+            financeFilters.date = "";
+            financeFilters.search = "";
+            if (kind === "today") { financeFilters.period = "custom"; financeFilters.date = todayString(); }
+            if (kind === "overdue") financeFilters.period = "overdue";
+            if (kind === "pending") financeFilters.period = "pending";
+            activatePage("financeiro");
+            renderFinance();
+        });
+
         function renderDashboard() {
             const today = todayString();
             const hour = new Date().getHours();
@@ -1789,9 +1799,6 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const pending = items.filter(item => getFinanceStatus(item).semantic !== "PAGO" && financeNature(item) === "despesa");
             const dueToday = pending.filter(item => item.vencimento === today);
             const overdue = pending.filter(item => getFinanceStatus(item).semantic === "VENCIDO");
-            const tasks = Object.values(dbLocal.tarefas);
-            const openTasks = tasks.filter(task => !task.concluida);
-            const overdueTasks = openTasks.filter(task => task.prazo && task.prazo < today);
 
             setText("stat-due-today", formatCurrency(sumValues(dueToday)));
             setText("stat-due-today-foot", dueToday.length ? `${dueToday.length} ${dueToday.length === 1 ? "conta" : "contas"} para hoje` : "Nenhuma conta para hoje");
@@ -1799,9 +1806,17 @@ body { background:var(--canvas)!important; color:var(--ink); }
             setText("stat-pending-foot", `${pending.length} ${pending.length === 1 ? "lançamento em aberto" : "lançamentos em aberto"}`);
             setText("stat-overdue-count", overdue.length);
             setText("stat-overdue-foot", overdue.length ? `${formatCurrency(sumValues(overdue))} aguardando pagamento` : "Tudo em dia");
-            setText("stat-open-tasks", openTasks.length);
-            setText("stat-open-tasks-foot", overdueTasks.length ? `${overdueTasks.length} ${overdueTasks.length === 1 ? "tarefa atrasada" : "tarefas atrasadas"}` : "Nenhuma tarefa atrasada");
-            setText("dashboard-summary", overdue.length || overdueTasks.length ? `Você tem ${overdue.length} conta(s) vencida(s) e ${overdueTasks.length} tarefa(s) atrasada(s).` : "Sem urgências vencidas. Continue acompanhando as próximas atividades.");
+            const nowDate = new Date();
+            const currentYM = `${nowDate.getFullYear()}-${String(nowDate.getMonth()+1).padStart(2,"0")}`;
+            const nextDate = new Date(nowDate.getFullYear(), nowDate.getMonth()+1, 1);
+            const nextYM = `${nextDate.getFullYear()}-${String(nextDate.getMonth()+1).padStart(2,"0")}`;
+            const monthExpenses = items.filter(item => financeNature(item) === "despesa" && String(item.vencimento || "").slice(0,7) === currentYM);
+            const nextMonthExpenses = items.filter(item => financeNature(item) === "despesa" && String(item.vencimento || "").slice(0,7) === nextYM);
+            const monthRevenues = items.filter(item => financeNature(item) === "receita" && String(item.vencimento || "").slice(0,7) === currentYM);
+            setText("stat-current-month", formatCurrency(sumValues(monthExpenses)));
+            setText("stat-next-month", formatCurrency(sumValues(nextMonthExpenses)));
+            setText("stat-current-revenue", formatCurrency(sumValues(monthRevenues)));
+            setText("dashboard-summary", overdue.length ? `Você tem ${overdue.length} conta(s) vencida(s).` : "Sem contas vencidas. Continue acompanhando as próximas atividades.");
 
             const nextWeek = addDays(today, 7);
             const upcoming = pending.filter(item => item.vencimento >= today && item.vencimento <= nextWeek).sort(sortFinanceAsc).slice(0, 7);
@@ -1866,6 +1881,16 @@ body { background:var(--canvas)!important; color:var(--ink); }
             renderFinance();
         });
 
+        document.getElementById("form-veiculo-vinculo")?.addEventListener("change", event => {
+            const wrap = document.getElementById("form-veiculo-tipo-wrap");
+            if (wrap) wrap.style.display = event.target.value ? "" : "none";
+        });
+        const payerSelect = document.getElementById("form-pagante");
+        if (payerSelect) payerSelect.addEventListener("change", () => {
+            const other = document.getElementById("form-pagante-outro");
+            if (other) { other.style.display = payerSelect.value === "__OUTROS__" ? "" : "none"; other.required = payerSelect.value === "__OUTROS__"; }
+        });
+
         function updateRecurringFormState() {
             const recurringInput = document.getElementById("form-recorrente");
             const natureInput = document.getElementById("form-natureza");
@@ -1875,12 +1900,12 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const isExpense = natureInput.value === "despesa";
             recurringInput.disabled = !isExpense;
             if (!isExpense) recurringInput.checked = false;
-            if (recurringInput.checked && Number(document.getElementById("form-qtd-parcelas").value) <= 1) {
-                document.getElementById("form-qtd-parcelas").value = "12";
-            }
-            if (countLabel) countLabel.textContent = recurringInput.checked ? "Meses recorrentes" : "Parcelas";
+            if (recurringInput.checked) document.getElementById("form-qtd-parcelas").value = "120";
+            const countWrap = document.getElementById("form-count-wrap");
+            if (countWrap) countWrap.style.display = recurringInput.checked ? "none" : "";
+            if (countLabel) countLabel.textContent = "Parcelas";
             if (help) help.textContent = recurringInput.checked
-                ? "Serão criados lançamentos mensais individuais, já programados no financeiro, com o mesmo valor e rateio."
+                ? "Despesa mensal recorrente. O sistema programa até 120 ocorrências mensais, sem exigir que você informe a quantidade de meses."
                 : "Marque para programar despesas mensais como aluguel, internet, condomínio e assinaturas.";
         }
         document.getElementById("form-recorrente").addEventListener("change", updateRecurringFormState);
@@ -1893,6 +1918,9 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const installments = Math.max(1, Math.min(120, Number.parseInt(document.getElementById("form-qtd-parcelas").value, 10) || 1));
             const nature = document.getElementById("form-natureza").value;
             const recurring = document.getElementById("form-recorrente").checked && nature === "despesa";
+            if (document.getElementById("form-pagante").value === "__OUTROS__" && !document.getElementById("form-pagante-outro").value.trim()) {
+                return showToast("Informe o nome do outro responsável pagante.", "error");
+            }
             if (document.getElementById("form-recorrente").checked && nature !== "despesa") {
                 return showToast("A recorrência mensal está disponível para despesas. Para receitas, desmarque essa opção.", "info");
             }
@@ -1915,9 +1943,11 @@ body { background:var(--canvas)!important; color:var(--ink); }
                         vencimento: addMonthsClamped(firstDate, index),
                         valor: value,
                         categoria: document.getElementById("form-categoria").value,
-                        pagante: document.getElementById("form-pagante").value,
+                        pagante: document.getElementById("form-pagante").value === "__OUTROS__" ? document.getElementById("form-pagante-outro").value.trim().toUpperCase() : document.getElementById("form-pagante").value,
                         status: document.getElementById("form-status").value,
                         entidadeId: document.getElementById("form-entidade").value,
+                        veiculoId: document.getElementById("form-veiculo-vinculo")?.value || null,
+                        veiculoDespesaTipo: document.getElementById("form-veiculo-vinculo")?.value ? (document.getElementById("form-veiculo-tipo")?.value || "OUTROS") : null,
                         natureza: nature,
                         observacoes: document.getElementById("form-observacoes").value.trim(),
                         divisao: split,
@@ -1927,6 +1957,9 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 event.target.reset();
                 document.getElementById("form-qtd-parcelas").value = "1";
                 document.getElementById("form-recorrente").checked = false;
+                document.getElementById("form-veiculo-vinculo").value = "";
+                document.getElementById("form-veiculo-tipo").value = "";
+                document.getElementById("form-veiculo-tipo-wrap").style.display = "none";
                 updateRecurringFormState();
                 document.getElementById("form-vencimento").value = todayString();
             document.getElementById("vehicle-first-due").value = todayString();
@@ -1963,6 +1996,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
                     if (financeFilters.period === "tomorrow" && item.vencimento !== tomorrow) return false;
                     if (financeFilters.period === "week" && !(item.vencimento >= today && item.vencimento <= week)) return false;
                     if (financeFilters.period === "overdue" && status !== "VENCIDO") return false;
+                    if (financeFilters.period === "pending" && status === "PAGO") return false;
                     if (financeFilters.period === "custom" && financeFilters.date && item.vencimento !== financeFilters.date) return false;
                 }
                 if (query) {
@@ -2052,8 +2086,15 @@ body { background:var(--canvas)!important; color:var(--ink); }
             setValue("edit-finance-value", Number(financeValue(item)).toLocaleString("pt-BR", { minimumFractionDigits: 2 }));
             setValue("edit-finance-category", item.categoria || "");
             setValue("edit-finance-status", item.status || dbLocal.config.statusPendente);
+            const editPayer = document.getElementById("edit-finance-payer");
+            if (item.pagante && ![...editPayer.options].some(option => option.value === item.pagante)) editPayer.add(new Option(item.pagante, item.pagante));
             setValue("edit-finance-payer", item.pagante || "");
             setValue("edit-finance-notes", item.observacoes || "");
+            setValue("edit-finance-vehicle", item.veiculoId || "");
+            setValue("edit-finance-vehicle-type", item.veiculoDespesaTipo || "");
+            const installmentMatch = financeDescription(item).match(/\((\d+)\s*\/\s*(\d+)\)\s*$/u);
+            setValue("edit-finance-installment-number", installmentMatch ? installmentMatch[1] : "");
+            document.getElementById("edit-finance-recurring").checked = !!(item.recorrente || item.recorrenciaId || item.recorrenciaTipo === "mensal");
             renderSplitOptions("edit-finance-split", dbLocal.config.nomes, item.divisao || []);
             document.getElementById("edit-group-box").style.display = item.groupId ? "block" : "none";
             document.getElementById("edit-finance-group").checked = false;
@@ -2068,6 +2109,8 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const value = parseCurrency(document.getElementById("edit-finance-value").value);
             if (value <= 0) return showToast("Informe um valor maior que zero.", "error");
             const baseDescription = document.getElementById("edit-finance-desc").value.trim().toUpperCase();
+            const editedInstallmentNumber = Math.max(1, Number.parseInt(document.getElementById("edit-finance-installment-number").value, 10) || 1);
+            const editedRecurring = document.getElementById("edit-finance-recurring").checked;
             const common = {
                 valor: value,
                 categoria: document.getElementById("edit-finance-category").value,
@@ -2076,6 +2119,8 @@ body { background:var(--canvas)!important; color:var(--ink); }
                 entidadeId: document.getElementById("edit-finance-entity").value,
                 natureza: document.getElementById("edit-finance-nature").value,
                 observacoes: document.getElementById("edit-finance-notes").value.trim(),
+                veiculoId: document.getElementById("edit-finance-vehicle").value || null,
+                veiculoDespesaTipo: document.getElementById("edit-finance-vehicle").value ? (document.getElementById("edit-finance-vehicle-type").value || "OUTROS") : null,
                 divisao: captureSplit("edit-finance-split"),
                 atualizadoEm: new Date().toISOString()
             };
@@ -2118,18 +2163,36 @@ body { background:var(--canvas)!important; color:var(--ink); }
                             const lastDay = new Date(shiftedYear, shiftedMonth, 0).getDate();
                             dueDate = `${shiftedYear}-${String(shiftedMonth).padStart(2, "0")}-${String(Math.min(day, lastDay)).padStart(2, "0")}`;
                         }
+                        const positionFromSelection = series.slice(selectedPosition).findIndex(entry => entry.key === key);
+                        const newSequence = editedInstallmentNumber + positionFromSelection;
+                        const seriesTotal = Math.max(Number(original.recorrenciaTotal || series.length), newSequence);
+                        const descriptionSuffix = ` (${newSequence}/${seriesTotal})`;
                         updatesMap[`${APP_CONFIG.firebaseRoot}/lancamentos/${key}`] = {
                             ...item,
                             ...common,
                             id: key,
-                            desc: `${baseDescription}${suffix}`,
-                            vencimento: dueDate
+                            desc: `${baseDescription}${descriptionSuffix}`,
+                            vencimento: dueDate,
+                            recorrente: editedRecurring,
+                            recorrenciaId: editedRecurring ? (original.recorrenciaId || original.groupId) : null,
+                            recorrenciaTipo: editedRecurring ? "mensal" : null,
+                            recorrenciaIndice: editedRecurring ? newSequence : null,
+                            recorrenciaTotal: editedRecurring ? seriesTotal : null
                         };
                     });
                     await DataService.batchUpdate(updatesMap);
                 } else {
-                    const suffix = financeDescription(original).match(/\s\(\d+\/\d+\)$/u)?.[0] || "";
-                    await DataService.update("lancamentos", id, { ...common, desc: `${baseDescription}${suffix}`, vencimento: document.getElementById("edit-finance-date").value });
+                    const oldMatch = financeDescription(original).match(/\s\((\d+)\/(\d+)\)$/u);
+                    const suffix = original.groupId ? ` (${editedInstallmentNumber}/${Math.max(Number(oldMatch?.[2] || editedInstallmentNumber), editedInstallmentNumber)})` : "";
+                    await DataService.update("lancamentos", id, {
+                        ...common,
+                        desc: `${baseDescription}${suffix}`,
+                        vencimento: document.getElementById("edit-finance-date").value,
+                        recorrente: editedRecurring,
+                        recorrenciaId: editedRecurring ? (original.recorrenciaId || original.groupId || null) : null,
+                        recorrenciaTipo: editedRecurring ? "mensal" : null,
+                        recorrenciaIndice: editedRecurring ? editedInstallmentNumber : null
+                    });
                 }
                 modalFinanceEdit.hide();
                 showToast("Lançamento atualizado.");
@@ -2283,10 +2346,36 @@ body { background:var(--canvas)!important; color:var(--ink); }
         }
 
 
+        document.getElementById("btn-statement-jpg")?.addEventListener("click", async () => {
+            const target = document.getElementById("statement-capture");
+            if (!target || !window.html2canvas) return showToast("Não foi possível preparar a imagem do extrato.", "error");
+            try {
+                const canvas = await html2canvas(target, { scale: 2, backgroundColor: "#ffffff", useCORS: true, width: Math.min(target.scrollWidth, 560) });
+                const link = document.createElement("a");
+                const payerName = (document.getElementById("report-payer").value || "responsavel").replace(/[^a-z0-9_-]/gi, "_");
+                link.download = `extrato_${payerName}.jpg`;
+                link.href = canvas.toDataURL("image/jpeg", 0.94);
+                link.click();
+            } catch (error) { console.error(error); showToast("Falha ao gerar JPG do extrato.", "error"); }
+        });
+
         /* VEÍCULOS E FINANCIAMENTOS — cadastro, edição e reparo idempotente de parcelas */
+        document.getElementById("vehicle-paid")?.addEventListener("change", event => {
+            const paid = event.target.checked;
+            ["vehicle-lender", "vehicle-financed", "vehicle-count", "vehicle-installment", "vehicle-first-due"].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.disabled = paid;
+                if (paid && id === "vehicle-count") el.value = "1";
+                if (paid && id === "vehicle-installment") el.value = "0";
+            });
+            const submit = document.querySelector("#form-novo-veiculo button[type='submit']");
+            if (submit) submit.innerHTML = paid ? '<i class="bi bi-check-circle me-1"></i> CADASTRAR VEÍCULO QUITADO' : '<i class="bi bi-plus-circle me-1"></i> CADASTRAR E GERAR PARCELAS';
+        });
         document.getElementById("form-novo-veiculo").addEventListener("submit", async event => {
             event.preventDefault();
             const nome = document.getElementById("vehicle-name").value.trim().toUpperCase();
+            const vehiclePaid = !!document.getElementById("vehicle-paid")?.checked;
             const quantidade = Math.max(1, Math.min(240, Number.parseInt(document.getElementById("vehicle-count").value, 10) || 1));
             const valorParcela = parseCurrency(document.getElementById("vehicle-installment").value);
             const valorFinanciado = parseCurrency(document.getElementById("vehicle-financed").value);
@@ -2294,7 +2383,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const responsavel = document.getElementById("vehicle-payer").value;
             const entidadeId = document.getElementById("vehicle-entity").value;
             const placa = document.getElementById("vehicle-plate").value.trim().toUpperCase();
-            if (!nome || !primeiroVencimento || !responsavel || !entidadeId || valorParcela <= 0) {
+            if (!nome || !responsavel || !entidadeId || (!vehiclePaid && (!primeiroVencimento || valorParcela <= 0))) {
                 return showToast("Confira os campos obrigatórios e o valor da parcela.", "error");
             }
             const jaExiste = Object.values(dbLocal.veiculos || {}).some(v =>
@@ -2309,21 +2398,22 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const vehicle = {
                 id: veiculoId, nome, placa,
                 instituicao: document.getElementById("vehicle-lender").value.trim().toUpperCase(),
-                valorFinanciado, quantidade, valorParcela, primeiroVencimento,
-                responsavel, entidadeId, grupoId, categoria: categoriaVeiculo,
+                valorFinanciado: vehiclePaid ? 0 : valorFinanciado, quantidade: vehiclePaid ? 0 : quantidade, valorParcela: vehiclePaid ? 0 : valorParcela, primeiroVencimento: vehiclePaid ? null : primeiroVencimento,
+                quitado: vehiclePaid, responsavel, entidadeId, grupoId: vehiclePaid ? null : grupoId, categoria: categoriaVeiculo,
                 observacoes: document.getElementById("vehicle-notes").value.trim(),
                 criadoEm: new Date().toISOString()
             };
             showLoading(true, "Cadastrando veículo e gerando parcelas...");
             try {
                 await DataService.create("veiculos", vehicle);
-                // Usa o mesmo fluxo de recuperação para garantir todas as parcelas sem duplicar.
-                const created = await ensureVehicleInstallments({ ...vehicle, id: veiculoId });
+                // Veículo quitado é cadastrado sem gerar parcelas; financiado gera parcelas vinculadas.
+                const created = vehiclePaid ? 0 : await ensureVehicleInstallments({ ...vehicle, id: veiculoId });
                 event.target.reset();
                 document.getElementById("vehicle-count").value = "1";
+                document.getElementById("vehicle-paid")?.dispatchEvent(new Event("change"));
                 document.getElementById("vehicle-first-due").value = todayString();
                 renderAll();
-                showToast(`Veículo cadastrado. ${created} parcela(s) gerada(s); confira o financeiro.`);
+                showToast(vehiclePaid ? "Veículo quitado cadastrado, sem parcelas de financiamento." : `Veículo cadastrado. ${created} parcela(s) gerada(s); confira o financeiro.`);
             } catch (error) {
                 console.error("Erro ao cadastrar veículo/parcelas:", error);
                 showToast(`O veículo pode ter sido salvo, mas houve falha nas parcelas: ${error.message || "erro de gravação"}. Use CONFERIR/GERAR PARCELAS no cadastro existente.`, "error");
@@ -3039,12 +3129,29 @@ body { background:var(--canvas)!important; color:var(--ink); }
             catch { showToast("Não foi possível remover.", "error"); }
         };
 
+        window.toggleEntityHidden = async index => {
+            const entities = [...(dbLocal.config.entidades || [])];
+            if (!entities[index]) return;
+            entities[index] = { ...entities[index], oculto: !entities[index].oculto };
+            await DataService.setConfig("entidades", entities);
+            renderAll();
+        };
+        window.togglePayerHidden = async index => {
+            const names = [...(dbLocal.config.nomes || [])];
+            const value = names[index];
+            if (!value) return;
+            const hidden = new Set(dbLocal.config.nomesOcultos || []);
+            hidden.has(value) ? hidden.delete(value) : hidden.add(value);
+            await DataService.setConfig("nomesOcultos", [...hidden]);
+            renderAll();
+        };
+
         function renderSettings() {
             renderEntityList();
             renderConfigList("settings-names", "nomes");
             renderConfigList("settings-categories", "categorias");
             renderConfigList("settings-status", "status");
-            const titles = { firebase: ["FIREBASE ATUAL", "Mantém os lançamentos existentes funcionando."], gas: ["GOOGLE SHEETS", "Dados sincronizados pelo Google Apps Script."], local: ["MODO LOCAL DE TESTE", "Informações salvas somente neste navegador."] };
+            const titles = { firebase: ["FIREBASE ATUAL", "Mantém os lançamentos existentes funcionando."], gas: ["GOOGLE SHEETS", "Dados sincronizados pelo Google Apps Script."], local: ["ARMAZENAMENTO LOCAL", "Informações salvas somente neste navegador."] };
             setText("settings-provider-title", titles[runtimeProvider][0]);
             setText("settings-provider-copy", titles[runtimeProvider][1]);
         }
@@ -3053,13 +3160,13 @@ body { background:var(--canvas)!important; color:var(--ink); }
             const container = document.getElementById("settings-entities");
             if (!container) return;
             const entities = dbLocal.config.entidades || [];
-            container.innerHTML = entities.length ? entities.map((entity, index) => `<div class="config-pill"><span class="d-flex align-items-center gap-2 min-w-0"><span class="entity-badge" style="color:${escapeHTML(entity.cor)}">${escapeHTML(entity.tipo)}</span><span class="text-truncate">${escapeHTML(entity.nome)}</span></span><span class="row-actions"><button class="btn-icon" title="Editar entidade" onclick="window.editEntity(${index})"><i class="bi bi-pencil"></i></button><button class="btn-icon danger" title="Excluir entidade" onclick="window.removeEntity(${index})"><i class="bi bi-trash3"></i></button></span></div>`).join("") : emptyPanel("building", "Nenhuma entidade", "Cadastre uma pessoa física ou jurídica acima.");
+            container.innerHTML = entities.length ? entities.map((entity, index) => `<div class="config-pill ${entity.oculto ? "opacity-50" : ""}"><span class="d-flex align-items-center gap-2 min-w-0"><span class="entity-badge" style="color:${escapeHTML(entity.cor)}">${escapeHTML(entity.tipo)}</span><span class="text-truncate">${escapeHTML(entity.nome)}</span></span><span class="row-actions"><button class="btn-icon" title="${entity.oculto ? "Mostrar nas opções" : "Ocultar das opções"}" onclick="window.toggleEntityHidden(${index})"><i class="bi ${entity.oculto ? "bi-eye" : "bi-eye-slash"}"></i></button><button class="btn-icon" title="Editar entidade" onclick="window.editEntity(${index})"><i class="bi bi-pencil"></i></button><button class="btn-icon danger" title="Excluir entidade" onclick="window.removeEntity(${index})"><i class="bi bi-trash3"></i></button></span></div>`).join("") : emptyPanel("building", "Nenhuma entidade", "Cadastre uma pessoa física ou jurídica acima.");
         }
 
         function renderConfigList(containerId, key) {
             const container = document.getElementById(containerId);
             const values = dbLocal.config[key] || [];
-            container.innerHTML = values.length ? values.map((value, index) => `<div class="config-pill"><span>${escapeHTML(value)}</span><span class="row-actions"><button class="btn-icon" title="Editar" onclick="window.editConfigItem('${escapeHTML(key)}',${index})"><i class="bi bi-pencil"></i></button><button class="btn-icon danger" title="Excluir" onclick="window.removeConfigItem('${escapeHTML(key)}',${index})"><i class="bi bi-trash3"></i></button></span></div>`).join("") : emptyPanel("inbox", "Lista vazia", "Adicione um item acima.");
+            container.innerHTML = values.length ? values.map((value, index) => `<div class="config-pill ${(key === "nomes" && (dbLocal.config.nomesOcultos || []).includes(value)) ? "opacity-50" : ""}"><span>${escapeHTML(value)}</span><span class="row-actions">${key === "nomes" ? `<button class="btn-icon" title="${(dbLocal.config.nomesOcultos || []).includes(value) ? "Mostrar nas opções" : "Ocultar das opções"}" onclick="window.togglePayerHidden(${index})"><i class="bi ${(dbLocal.config.nomesOcultos || []).includes(value) ? "bi-eye" : "bi-eye-slash"}"></i></button>` : ""}<button class="btn-icon" title="Editar" onclick="window.editConfigItem('${escapeHTML(key)}',${index})"><i class="bi bi-pencil"></i></button><button class="btn-icon danger" title="Excluir" onclick="window.removeConfigItem('${escapeHTML(key)}',${index})"><i class="bi bi-trash3"></i></button></span></div>`).join("") : emptyPanel("inbox", "Lista vazia", "Adicione um item acima.");
         }
 
         /* EXCLUSÃO */
@@ -3093,7 +3200,7 @@ body { background:var(--canvas)!important; color:var(--ink); }
         }
 
         /* BACKUP */
-        document.getElementById("btn-backup-header").addEventListener("click", exportBackup);
+        document.getElementById("btn-backup-header")?.addEventListener("click", exportBackup);
         document.getElementById("btn-export-backup").addEventListener("click", exportBackup);
         document.getElementById("input-import").addEventListener("change", importBackup);
 
